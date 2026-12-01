@@ -62,7 +62,7 @@ step_packages() {
         || die "Could not reach GitHub to download Alacritty."
     fi
     dmg="$(mktemp -d)/Alacritty.dmg"
-    curl -fsSL -o "$dmg" "https://github.com/alacritty/alacritty/releases/download/$tag/Alacritty-$tag.dmg" || die "Alacritty download failed."
+    curl -fsSL --retry 4 --retry-all-errors --retry-delay 3 -o "$dmg" "https://github.com/alacritty/alacritty/releases/download/$tag/Alacritty-$tag.dmg" || die "Alacritty download failed."
     mnt="$(hdiutil attach -nobrowse -readonly "$dmg" | awk -F'\t' '/\/Volumes\//{print $NF; exit}')"
     cp -R "$mnt/Alacritty.app" /Applications/ && hdiutil detach -quiet "$mnt"
     ok "Alacritty $tag"
@@ -74,7 +74,7 @@ step_packages() {
 
   # The Omarchy logo font (MIT, basecamp/omarchy) — used for the bar's logo and OmaCast.
   if [[ ! -f $HOME/Library/Fonts/omarchy.ttf ]]; then
-    curl -fsSL -o "$HOME/Library/Fonts/omarchy.ttf" \
+    curl -fsSL --retry 4 --retry-all-errors --retry-delay 3 -o "$HOME/Library/Fonts/omarchy.ttf" \
       https://raw.githubusercontent.com/basecamp/omarchy/quattro/default/fonts/omarchy/omarchy.ttf \
       && ok "Omarchy logo font" || warn "Could not download the Omarchy font (the bar logo will be blank)."
   else
