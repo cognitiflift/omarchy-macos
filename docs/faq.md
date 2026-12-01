@@ -73,4 +73,4 @@ other display. SketchyBar draws the bar on every display.
 
 ### Is this affiliated with Omarchy?
 No. It's an independent, unofficial port of Omarchy's design to macOS, with credit to the original projects in
-the [README](../README.md#credits) and [THIRD_PARTY_NOTICES.md](../THIRD_PARTY_NOTICES.md).
+the [README](../README.md#acknowledgements) and [THIRD_PARTY_NOTICES.md](../THIRD_PARTY_NOTICES.md).
