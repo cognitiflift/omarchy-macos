@@ -222,7 +222,7 @@ step_macos() {
     killall Dock 2>/dev/null || true
     ok "snappy windows, macOS tiling off, clean desktop"
   fi
-  if ask "Turn off the Mission Control and Launchpad trackpad gestures (Omarchy has neither)?" y; then
+  if ask "Turn off Mission Control and Launchpad: their gestures and shortcuts (Omarchy has neither)?" y; then
     # Swipe up (Mission Control), swipe down (App Exposé) and the Launchpad pinch. The old values
     # are saved once, so uninstall puts back exactly what you had.
     local gbak="$HOME/.local/state/omarchy-macos/gestures-backup.txt" d k
@@ -239,8 +239,16 @@ step_macos() {
       d=${k%%:*}; k=${k#*:}
       if [[ $d == com.apple.dock ]]; then defaults write $d $k -bool false; else defaults write $d $k -int 0; fi
     done
+    # Mission Control's keyboard shortcuts: ⌃↑ (32, with ⇧ 34) and ⌃↓ for the app's windows (33, 35).
+    # Same keys as macOS's defaults, just switched off; the F3 Mission Control key goes with ⌃↑.
+    local id p
+    for id p in 32 "126 8650752" 34 "126 8781824" 33 "125 8650752" 35 "125 8781824"; do
+      defaults write com.apple.symbolichotkeys AppleSymbolicHotKeys -dict-add $id \
+        "<dict><key>enabled</key><false/><key>value</key><dict><key>parameters</key><array><integer>65535</integer><integer>${p% *}</integer><integer>${p#* }</integer></array><key>type</key><string>standard</string></dict></dict>"
+    done
+    /System/Library/PrivateFrameworks/SystemAdministration.framework/Resources/activateSettings -u 2>/dev/null || true
     killall Dock 2>/dev/null || true
-    ok "Mission Control and Launchpad gestures off (applies fully after logging out and in)"
+    ok "Mission Control's gestures and shortcuts off, Launchpad pinch off (fully applies after logging out and in)"
   fi
 }
 

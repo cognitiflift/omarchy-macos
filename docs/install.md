@@ -36,9 +36,9 @@
      when windows open or resize, no Dock bounce, macOS's edge-drag tiling off (it would fight Rift),
      clicking the wallpaper no longer sweeps windows aside, desktop icons and widgets hidden, and the
      Quick Note hot corner off (only if you haven't set your own).
-   - *Turn off the Mission Control and Launchpad trackpad gestures?* Omarchy has neither. Swipe up,
-     swipe down and the Launchpad pinch stop doing anything; your old settings are saved and
-     uninstall restores them. Fully applies after logging out and back in.
+   - *Turn off Mission Control and Launchpad?* Omarchy has neither. Swipe up, swipe down, the
+     Launchpad pinch, <kbd>⌃↑</kbd>, <kbd>⌃↓</kbd> and the F3 Mission Control key stop doing anything;
+     your old gesture settings are saved, and uninstall restores them and the shortcuts. Fully applies after logging out and back in.
    - *Recolor Chrome too?* Only asked if Chrome is installed. Needs your password once.
 5. **Grant permissions** when macOS asks (see below), then **log out and back in** once so every
    service starts cleanly.

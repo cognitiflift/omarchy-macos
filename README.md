@@ -90,8 +90,7 @@ git clone https://github.com/prashantkoirala465/omarchy-macos.git ~/.local/share
 It installs Homebrew (if needed) and the packages, builds the native apps, installs the configs and
 themes, and starts everything at login. It also sets macOS up like Omarchy: the menu bar and Dock
 are hidden, <kbd>⌘Space</kbd> opens the launcher, windows open and resize without animations, and
-macOS's own window tiling, desktop icons and the Mission Control and Launchpad gestures are turned
-off. Then it walks you through the one-time
+macOS's own window tiling, desktop icons, Mission Control and the Launchpad gesture are turned off. Then it walks you through the one-time
 macOS permissions. It asks before each macOS change (just press Enter to accept, or use `--yes`), and
 `omarchy-macos uninstall` puts all of it back. It takes
 about 5–10 minutes, mostly downloads and compiling. It's safe to run again any time: it repairs

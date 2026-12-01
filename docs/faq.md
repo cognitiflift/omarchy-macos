@@ -45,8 +45,9 @@ The installer asks before each of these:
 - Windows open and resize without macOS's zoom animation, apps don't bounce in the Dock, macOS's own
   edge-drag tiling is turned off (Rift tiles), clicking the wallpaper no longer sweeps windows away,
   desktop icons and widgets are hidden, and the Quick Note hot corner is turned off.
-- The trackpad gestures for Mission Control (swipe up), App Exposé (swipe down) and Launchpad
-  (pinch) are turned off, since Omarchy has neither; switching workspaces is done from the keyboard.
+- Mission Control is turned off, since Omarchy has none: its trackpad gestures (swipe up, and swipe
+  down for App Exposé), its keys (<kbd>⌃↑</kbd>, <kbd>⌃↓</kbd> and the F3 Mission Control key) and the
+  Launchpad pinch. Workspaces are switched from the keyboard instead.
 - Chrome's toolbar follows the theme (only if Chrome is installed; needs your password once).
 
 While Rift runs, <kbd>⌘Tab</kbd> cycles workspaces instead of apps. `omarchy-macos uninstall` puts

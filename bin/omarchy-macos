@@ -156,8 +156,14 @@ cmd_uninstall() {
       else defaults write ${key%%:*} ${key#*:} -int $val; fi
     done < "$gbak"
   fi
+  local id p
+  for id p in 32 "126 8650752" 34 "126 8781824" 33 "125 8650752" 35 "125 8781824"; do
+    defaults write com.apple.symbolichotkeys AppleSymbolicHotKeys -dict-add $id \
+      "<dict><key>enabled</key><true/><key>value</key><dict><key>parameters</key><array><integer>65535</integer><integer>${p% *}</integer><integer>${p#* }</integer></array><key>type</key><string>standard</string></dict></dict>"
+  done
+  /System/Library/PrivateFrameworks/SystemAdministration.framework/Resources/activateSettings -u 2>/dev/null
   killall Dock 2>/dev/null
-  ok "Dock, window animations, macOS tiling, the desktop and trackpad gestures restored"
+  ok "Dock, window animations, macOS tiling, the desktop, Mission Control and gestures restored"
   if [[ -x /usr/local/libexec/theme-chrome-policy ]]; then
     info "Chrome theming: remove with  sudo rm /usr/local/libexec/theme-chrome-policy /etc/sudoers.d/theme-chrome"
   fi
