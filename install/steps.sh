@@ -222,6 +222,26 @@ step_macos() {
     killall Dock 2>/dev/null || true
     ok "snappy windows, macOS tiling off, clean desktop"
   fi
+  if ask "Turn off the Mission Control and Launchpad trackpad gestures (Omarchy has neither)?" y; then
+    # Swipe up (Mission Control), swipe down (App Exposé) and the Launchpad pinch. The old values
+    # are saved once, so uninstall puts back exactly what you had.
+    local gbak="$HOME/.local/state/omarchy-macos/gestures-backup.txt" d k
+    mkdir -p "${gbak:h}"
+    local -a keys=(com.apple.dock:showMissionControlGestureEnabled com.apple.dock:showAppExposeGestureEnabled
+      com.apple.dock:showLaunchpadGestureEnabled)
+    for d in com.apple.AppleMultitouchTrackpad com.apple.driver.AppleBluetoothMultitouch.trackpad; do
+      keys+=($d:TrackpadThreeFingerVertSwipeGesture $d:TrackpadFourFingerVertSwipeGesture)
+    done
+    if [[ ! -f $gbak ]]; then
+      for k in $keys; do print -r -- "$k $(defaults read ${k%%:*} ${k#*:} 2>/dev/null || print -r -- -)"; done > "$gbak"
+    fi
+    for k in $keys; do
+      d=${k%%:*}; k=${k#*:}
+      if [[ $d == com.apple.dock ]]; then defaults write $d $k -bool false; else defaults write $d $k -int 0; fi
+    done
+    killall Dock 2>/dev/null || true
+    ok "Mission Control and Launchpad gestures off (applies fully after logging out and in)"
+  fi
 }
 
 # ================================================================ 7. theme + chrome

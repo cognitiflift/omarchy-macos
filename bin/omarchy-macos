@@ -149,8 +149,15 @@ cmd_uninstall() {
   done
   defaults delete NSGlobalDomain NSAutomaticWindowAnimationsEnabled 2>/dev/null
   defaults delete NSGlobalDomain NSWindowResizeTime 2>/dev/null
+  local gbak="$HOME/.local/state/omarchy-macos/gestures-backup.txt" key val
+  if [[ -f $gbak ]]; then
+    while read -r key val; do
+      if [[ $val == - ]]; then defaults delete ${key%%:*} ${key#*:} 2>/dev/null
+      else defaults write ${key%%:*} ${key#*:} -int $val; fi
+    done < "$gbak"
+  fi
   killall Dock 2>/dev/null
-  ok "Dock, window animations, macOS tiling and the desktop restored"
+  ok "Dock, window animations, macOS tiling, the desktop and trackpad gestures restored"
   if [[ -x /usr/local/libexec/theme-chrome-policy ]]; then
     info "Chrome theming: remove with  sudo rm /usr/local/libexec/theme-chrome-policy /etc/sudoers.d/theme-chrome"
   fi
