@@ -16,7 +16,8 @@ and the project uses [Semantic Versioning](https://semver.org/).
 - Downloading Alacritty no longer depends on GitHub's API, whose anonymous rate limit made the
   install fail on shared networks.
 - On a fresh Mac, the first theme couldn't write the window-border colors (missing folder), and
-  the wallpaper needed an extra Automation permission: it's now set directly, with no prompt. If macOS doesn't take a wallpaper's format, a JPEG copy is used.
+  the wallpaper needed an extra Automation permission: it's now set directly, with no prompt. macOS 15 doesn't accept WebP wallpapers, so a JPEG copy is
+  used there.
 - The installer's permission list now includes Bluetooth (BarPanel asks at first start).
 - **Fresh installs failed** with current Homebrew, which won't install from third-party taps until
   they're trusted: the installer now trusts exactly Rift and SketchyBar first. Found by the new

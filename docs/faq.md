@@ -8,9 +8,10 @@ its own partition. omarchy-macos doesn't run Linux at all: it gives macOS itself
 workflow, so you keep macOS, your apps and your files.
 
 ### Has it been tested on my Mac?
-Probably not yet. It's built and tested on a MacBook Air M1 (13-inch, 2020, 8 GB) on macOS 27 with
-its built-in display. Other Apple silicon Macs and macOS 14 and later should work, but external
-displays, notched screens and older macOS versions are untested, and some things may break. Please
+Probably not yet. It's used daily on a MacBook Air M1 (13-inch, 2020, 8 GB) on macOS 27 with its
+built-in display, and the installer is tested from scratch on fresh macOS 15 and 26 Macs. Other
+Apple silicon Macs should work, but macOS 14, external displays and notched screens are untested,
+and some things may break. Please
 [report what you find](https://github.com/prashantkoirala465/omarchy-macos/issues/new/choose).
 
 ### Do I have to turn off System Integrity Protection (SIP)?

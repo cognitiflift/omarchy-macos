@@ -4,8 +4,8 @@
 
 - A Mac with **Apple silicon** (M1 or later). Intel Macs aren't supported: Homebrew paths and the
   native builds assume `/opt/homebrew`.
-- **macOS 14 Sonoma or later.** Developed and tested on a MacBook Air M1 (13-inch, 2020) with macOS 27;
-  other Macs and versions are untested so far, so some things may break (see the [README](../README.md#status)).
+- **macOS 14 Sonoma or later.** Used daily on a MacBook Air M1 (13-inch, 2020) with macOS 27, and installs
+  are tested on fresh macOS 15 and 26; macOS 14 and other setups are untested, so some things may break (see the [README](../README.md#status)).
 - About **1.5 GB** free (Homebrew packages, Command Line Tools, ~70 MB of wallpapers).
 - An admin account (Homebrew asks for your password once).
 

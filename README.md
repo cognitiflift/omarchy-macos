@@ -67,11 +67,11 @@ your apps and your files, with no VM and no repartitioning.
 ## Status
 
 > [!WARNING]
-> **This is a young project, built and tested on one machine:** a **MacBook Air M1 (13-inch, 2020,
-> 8 GB)** on **macOS 27**, with its built-in display. It should work on other Apple silicon Macs
-> and on macOS 14 and later, but that hasn't been tested yet, and **some things may break** on other
-> setups: external and multiple displays, other screen sizes, notched MacBook Pros, older macOS
-> versions, or Macs with a lot of existing customization.
+> **This is a young project, used daily on one machine:** a **MacBook Air M1 (13-inch, 2020,
+> 8 GB)** on **macOS 27**, with its built-in display. The installer is also tested from scratch on
+> fresh **macOS 15 and 26** Macs (GitHub's, without a person at the keyboard). macOS 14 is supported
+> but untested, and **some things may break** on setups no one has tried yet: external and multiple
+> displays, other screen sizes, notched MacBook Pros, or Macs with a lot of existing customization.
 >
 > The installer backs up every file it replaces, and `omarchy-macos uninstall` removes everything
 > and restores macOS's defaults. If something breaks on your Mac, please
