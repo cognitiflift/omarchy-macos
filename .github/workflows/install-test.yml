@@ -1,6 +1,6 @@
 name: Install test
 
-# Runs the README install on fresh GitHub-hosted Macs, one per macOS version, and keeps the log,
+# Runs the README install on fresh GitHub-hosted Macs, on macOS 15 and 26, and keeps the log,
 # `omarchy-macos doctor` and a screenshot of the desktop. Run it from the Actions tab before a
 # release. The runners already have Homebrew and the Command Line Tools; everything else is
 # installed from scratch.
@@ -15,7 +15,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [macos-14, macos-15, macos-26]
+        os: [macos-15, macos-26]   # GitHub no longer offers macOS 14 runners
     runs-on: ${{ matrix.os }}
     timeout-minutes: 60
     steps:
