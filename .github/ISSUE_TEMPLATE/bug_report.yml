@@ -13,7 +13,7 @@ body:
     id: part
     attributes:
       label: Which part?
-      options: [Installer, Tiling (Rift), Top bar, Panels (BarPanel), Launcher (OmaCast), Themes, Window borders, Docs, Other]
+      options: [Installer, Tiling (Rift), Top bar, Panels (BarPanel), Launcher (OmaCast), Themes, Window borders, Shell / prompt, Neovim, Docs, Other]
     validations:
       required: true
   - type: textarea
@@ -26,7 +26,7 @@ body:
   - type: input
     id: macos
     attributes:
-      label: macOS version and Mac (`sw_vers -productVersion`, e.g. "27.2 on a MacBook Air M3")
+      label: macOS version, Mac model and displays (`sw_vers -productVersion`, e.g. "27.2, MacBook Air M3, plus a 27-inch external")
     validations:
       required: true
   - type: textarea

@@ -5,6 +5,11 @@ and the project uses [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Changed
+- **Docs**: a Status section (tested on a MacBook Air M1 with macOS 27; other setups untested),
+  full acknowledgements and a complete third-party notices file with every project's license, and
+  how this differs from Omarchy's own Try Omarchy and Mac Installer.
+
 ## [0.2.0] - 2026-12-01
 
 ### Added

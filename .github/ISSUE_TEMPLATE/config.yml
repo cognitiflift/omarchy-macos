@@ -1,5 +1,8 @@
 blank_issues_enabled: false
 contact_links:
+  - name: Questions and ideas
+    url: https://github.com/prashantkoirala465/omarchy-macos/discussions
+    about: Ask how to do something, share your setup, or suggest a feature.
   - name: Security issue
     url: https://github.com/prashantkoirala465/omarchy-macos/security/advisories/new
     about: Please report vulnerabilities privately.

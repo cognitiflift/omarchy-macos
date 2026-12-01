@@ -2,7 +2,8 @@
 
 # omarchy-macos
 
-**[Omarchy](https://omarchy.org)'s look and keyboard-driven workflow, rebuilt natively for macOS.**
+**[Omarchy](https://omarchy.org)'s look and keyboard-driven workflow, rebuilt natively for macOS.**<br>
+<sub>An unofficial, community port. Not affiliated with Omarchy or Basecamp.</sub>
 
 Tiling workspaces · an Omarchy top bar with real panels · a Raycast-style launcher · 26 themes that recolor everything at once
 
@@ -12,7 +13,7 @@ Tiling workspaces · an Omarchy top bar with real panels · a Raycast-style laun
 ![Apple silicon](https://img.shields.io/badge/Apple%20silicon-arm64-black)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
-[Install](#install) · [Screenshots](#screenshots) · [What you get](#what-you-get) · [Keybindings](docs/keybindings.md) · [Themes](docs/themes.md) · [FAQ](docs/faq.md) · [Docs](docs/README.md)
+[Install](#install) · [Status](#status) · [Screenshots](#screenshots) · [What you get](#what-you-get) · [Keybindings](docs/keybindings.md) · [Themes](docs/themes.md) · [FAQ](docs/faq.md) · [Docs](docs/README.md)
 
 <br>
 
@@ -31,6 +32,25 @@ turned off.
 > [!NOTE]
 > The defaults are **opinionated**: a terminal on `T`, a browser on `B`, an editor on `P`, and so
 > on. Everything is plain config you can change: see [Customizing](docs/customizing.md).
+
+Looking for real Omarchy on a Mac? Omarchy's own [Try Omarchy](https://github.com/omacom/try-omarchy)
+runs it in a virtual machine, and the [Omarchy Mac Installer](https://github.com/omacom/omarchy-mac-installer)
+installs it next to macOS. omarchy-macos is different: it changes macOS itself, so you keep macOS,
+your apps and your files, with no VM and no repartitioning.
+
+## Status
+
+> [!WARNING]
+> **This is a young project, built and tested on one machine:** a **MacBook Air M1 (13-inch, 2020,
+> 8 GB)** on **macOS 27**, with its built-in display. It should work on other Apple silicon Macs
+> and on macOS 14 and later, but that hasn't been tested yet, and **some things may break** on other
+> setups: external and multiple displays, other screen sizes, notched MacBook Pros, older macOS
+> versions, or Macs with a lot of existing customization.
+>
+> The installer backs up every file it replaces, and `omarchy-macos uninstall` removes everything
+> and restores macOS's defaults. If something breaks on your Mac, please
+> [open an issue](https://github.com/prashantkoirala465/omarchy-macos/issues/new/choose) with your
+> Mac model and macOS version: that's how support for more setups gets built.
 
 ## Install
 
@@ -192,21 +212,39 @@ All of them: [docs/keybindings.md](docs/keybindings.md).
 Bug reports, fixes, themes and docs are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) for the
 development setup, and [SECURITY.md](SECURITY.md) for reporting vulnerabilities.
 
-## Credits
+## Acknowledgements
 
-omarchy-macos rebuilds the work of others for macOS. It isn't affiliated with Omarchy or Basecamp.
+**omarchy-macos would not have been possible without these projects and the people behind them.**
+It's mostly a careful assembly of their work for macOS, so all the credit for the hard parts goes
+to them:
 
-- [Omarchy](https://github.com/basecamp/omarchy) by DHH and contributors: design, themes,
-  wallpapers and the logo font (MIT)
-- [oma-cast](https://github.com/typecraft-dev/oma-cast) by typecraft: the launcher engine (MIT)
-- [omarchy-plugin-media](https://github.com/sumdahl/omarchy-plugin-media) by sumdahl: the Now
-  Playing design (MIT)
-- [Rift](https://github.com/acsandmann/rift), [SketchyBar](https://github.com/FelixKratz/SketchyBar),
-  [JankyBorders](https://github.com/FelixKratz/JankyBorders) (GPL-3.0, built from source and
-  patched at install time), [media-control](https://github.com/ungive/media-control),
-  [Alacritty](https://github.com/alacritty/alacritty)
+- **[Omarchy](https://github.com/basecamp/omarchy)** by DHH and its contributors: the whole design
+  this project follows, the themes, wallpapers, prompt, shell, Neovim setup and logo font. If you
+  like what you see here, it's Omarchy you like.
+- **[Rift](https://github.com/acsandmann/rift)** by acsandmann (building on
+  [Glide](https://github.com/tmandry/glide) by tmandry): the tiling window manager that makes the
+  workspaces and keyboard workflow possible on macOS.
+- **[SketchyBar](https://github.com/FelixKratz/SketchyBar)** and
+  **[JankyBorders](https://github.com/FelixKratz/JankyBorders)** by Felix Kratz: the top bar and the
+  window borders.
+- **[oma-cast](https://github.com/typecraft-dev/oma-cast)** by typecraft: the launcher engine inside
+  OmaCast.
+- **[omarchy-plugin-media](https://github.com/sumdahl/omarchy-plugin-media)** by sumdahl: the Now
+  Playing design.
+- **[media-control](https://github.com/ungive/media-control)** by Jonas van den Berg: system-wide Now
+  Playing on modern macOS.
+- **[Alacritty](https://github.com/alacritty/alacritty)**, **[Starship](https://github.com/starship/starship)**,
+  **[Neovim](https://github.com/neovim/neovim)** with **[LazyVim](https://github.com/LazyVim/LazyVim)**,
+  **[btop](https://github.com/aristocratos/btop)**, **[fzf](https://github.com/junegunn/fzf)**,
+  **[zoxide](https://github.com/ajeetdsouza/zoxide)**, **[eza](https://github.com/eza-community/eza)**,
+  **[bat](https://github.com/sharkdp/bat)**, **[fd](https://github.com/sharkdp/fd)**,
+  **[mise](https://github.com/jdx/mise)**, **[lazygit](https://github.com/jesseduffield/lazygit)**,
+  **[fastfetch](https://github.com/fastfetch-cli/fastfetch)**, the **[zsh-users](https://github.com/zsh-users)**
+  plugins, **[JetBrains Mono](https://github.com/JetBrains/JetBrainsMono)** and
+  **[Nerd Fonts](https://github.com/ryanoasis/nerd-fonts)**, and **[Homebrew](https://brew.sh)**,
+  which installs it all.
 
-See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+Every project, what's used from it and its license: [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 ## License
 

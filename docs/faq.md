@@ -1,5 +1,18 @@
 # FAQ
 
+### How is this different from Try Omarchy or the Omarchy Mac Installer?
+Those are Omarchy's own projects, and they run real Omarchy (Linux).
+[Try Omarchy](https://github.com/omacom/try-omarchy) runs it in a virtual machine, and the
+[Omarchy Mac Installer](https://github.com/omacom/omarchy-mac-installer) installs it next to macOS on
+its own partition. omarchy-macos doesn't run Linux at all: it gives macOS itself Omarchy's look and
+workflow, so you keep macOS, your apps and your files.
+
+### Has it been tested on my Mac?
+Probably not yet. It's built and tested on a MacBook Air M1 (13-inch, 2020, 8 GB) on macOS 27 with
+its built-in display. Other Apple silicon Macs and macOS 14 and later should work, but external
+displays, notched screens and older macOS versions are untested, and some things may break. Please
+[report what you find](https://github.com/prashantkoirala465/omarchy-macos/issues/new/choose).
+
 ### Do I have to turn off System Integrity Protection (SIP)?
 No. Nothing in omarchy-macos needs SIP turned off or any other security setting lowered. Rift moves
 windows through the Accessibility API, the bar and panels are ordinary apps, and everything installs
@@ -19,8 +32,8 @@ Terminals opened with <kbd>⌘↩</kbd> are the exception: Alacritty accepts a s
 `term-new` opens them directly in the tile Rift is about to give them.
 
 ### Which Macs and macOS versions are supported?
-Apple silicon Macs with **macOS 14 Sonoma or later**. It's developed and used daily on the current
-macOS release. Intel Macs aren't supported: the installer and the built apps assume Apple silicon and
+Apple silicon Macs with **macOS 14 Sonoma or later**. It's developed and used daily on a MacBook
+Air M1 with macOS 27; other models and versions are untested so far. Intel Macs aren't supported: the installer and the built apps assume Apple silicon and
 Homebrew in `/opt/homebrew`.
 
 ### What does it change about macOS itself?
@@ -59,5 +72,5 @@ other display. SketchyBar draws the bar on every display.
 [uninstall.md](uninstall.md).
 
 ### Is this affiliated with Omarchy?
-No. It's an independent port of Omarchy's design to macOS, with credit to the original projects in
+No. It's an independent, unofficial port of Omarchy's design to macOS, with credit to the original projects in
 the [README](../README.md#credits) and [THIRD_PARTY_NOTICES.md](../THIRD_PARTY_NOTICES.md).
