@@ -6,6 +6,8 @@ and the project uses [Semantic Versioning](https://semver.org/).
 ## [Unreleased]
 
 ### Changed
+- **Make it yours**: a README section and a guide to customizing by hand or by asking an AI agent,
+  with example prompts; customizing.md now covers the shell, prompt, Neovim and themes too.
 - **README**: "Why I made this", the story behind the project.
 - **Docs**: a Status section (tested on a MacBook Air M1 with macOS 27; other setups untested),
   full acknowledgements and a complete third-party notices file with every project's license, and

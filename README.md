@@ -13,7 +13,7 @@ Tiling workspaces · an Omarchy top bar with real panels · a Raycast-style laun
 ![Apple silicon](https://img.shields.io/badge/Apple%20silicon-arm64-black)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
-[Why](#why-i-made-this) · [Install](#install) · [Status](#status) · [Screenshots](#screenshots) · [What you get](#what-you-get) · [Keybindings](docs/keybindings.md) · [Themes](docs/themes.md) · [FAQ](docs/faq.md) · [Docs](docs/README.md)
+[Why](#why-i-made-this) · [Install](#install) · [Status](#status) · [Screenshots](#screenshots) · [What you get](#what-you-get) · [Make it yours](#make-it-yours) · [Keybindings](docs/keybindings.md) · [Themes](docs/themes.md) · [FAQ](docs/faq.md) · [Docs](docs/README.md)
 
 <br>
 
@@ -218,6 +218,38 @@ Workspaces on the left, the clock in the middle, status icons on the right, and 
 
 All of them: [docs/keybindings.md](docs/keybindings.md).
 
+## Make it yours
+
+This is my setup, and it's meant to become yours. Everything is plain text you can change, and
+`omarchy-macos update` never overwrites your configs.
+
+**By hand.** Each part has one file:
+
+| To change | Edit |
+|---|---|
+| keybindings, workspaces, which app opens where, gaps | `~/.config/rift/config.toml` |
+| the top bar | `~/.config/sketchybar/sketchybarrc` |
+| terminal font and size | `~/.config/alacritty/alacritty.toml` |
+| prompt | `~/.config/starship.toml` |
+| shell aliases and functions | `~/.zshrc` (after the omarchy-macos lines) |
+| Neovim | `~/.config/nvim` (LazyVim: add plugins in `lua/plugins/`) |
+| themes | `~/.config/themes/<name>/` (see [making a theme](docs/themes.md#making-a-theme)) |
+
+**With an AI agent.** The installer gives coding agents ([Claude Code](https://claude.com/claude-code),
+Codex, Gemini CLI, pi) Omarchy's own skills, plus one that explains how this Mac version differs.
+So you can just ask, in plain words:
+
+```text
+Make me a theme inspired by a rainy Tokyo night, with photo wallpapers.
+Put Figma on the V workspace and open it with right ⌘ F.
+Add a bar item that shows how much disk space is free.
+Add a launcher command that empties the Trash.
+```
+
+The agent follows Omarchy's design rules, makes the change, rebuilds what needs rebuilding and
+checks the result. More examples and tips: [Customizing](docs/customizing.md#with-an-ai-agent) and
+[AI agent skills](docs/agents.md).
+
 ## Documentation
 
 | | |
@@ -227,7 +259,7 @@ All of them: [docs/keybindings.md](docs/keybindings.md).
 | [Components](docs/components.md) | how the parts fit together, where everything lives |
 | [Themes](docs/themes.md) | the gallery, using, adding and making themes |
 | [OmaCast](docs/omacast.md) | launcher features and keys |
-| [Customizing](docs/customizing.md) | workspaces, app routing, bar, tray, currency |
+| [Customizing](docs/customizing.md) | by hand or with an AI agent: workspaces, keys, bar, shell, apps |
 | [FAQ](docs/faq.md) | SIP, animations, macOS versions, Intel Macs, privacy |
 | [AI agent skills](docs/agents.md) | Omarchy's skills for Claude Code and other agents, mapped to macOS |
 | [Troubleshooting](docs/troubleshooting.md) | fixes for common problems |

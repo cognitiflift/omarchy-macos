@@ -1,7 +1,46 @@
 # Customizing
 
-Everything here is my setup. Change it freely. `omarchy-macos update` never overwrites your configs
+Everything here is my setup. Make it yours. `omarchy-macos update` never overwrites your configs
 unless you pass `--configs`, and even then it backs them up first.
+
+There are two ways to change things: [ask an AI agent](#with-an-ai-agent), or edit the files
+yourself (the rest of this page).
+
+## With an AI agent
+
+The installer links Omarchy's agent skills, and an `omarchy-macos` skill that maps them to macOS,
+into the skills folders of [Claude Code](https://claude.com/claude-code), Codex, Gemini CLI and pi
+(see [AI agent skills](agents.md)). Install one of those agents, open a terminal (<kbd>⌘↩</kbd>), start
+it, and describe what you want. The skills tell it where every file is, which commands to run, and
+Omarchy's rules for how things should look.
+
+Things to try:
+
+| You want | Ask |
+|---|---|
+| a new theme | "Make me a theme inspired by a rainy Tokyo night, with photo wallpapers." |
+| a tweak to a theme | "Make the current theme's accent a warmer orange." |
+| an app on its own workspace | "Put Figma on the V workspace and open it with right ⌘ F." |
+| a different key | "Move the launcher from ⌘ Space to ⌥ Space." |
+| a bar item | "Add a bar item that shows how much disk space is free." |
+| a panel | "Make a bar panel that lists my Homebrew packages that have updates." |
+| a launcher command | "Add a launcher command that empties the Trash." |
+| a shell shortcut | "Add an alias `gs` for `git status` to my shell." |
+| a fix | "The Wi-Fi icon in the bar disappeared. Find out why and fix it." |
+
+Tips:
+
+- **Be specific about what you see.** "The battery item is too far right" works better than "fix the bar".
+- **Let it look.** The skills tell the agent to take a screenshot and check its work, and to try a light and
+  a dark theme for anything visual. Expect it to switch themes for a moment.
+- **Review before you approve.** Agents ask before running commands; read what they're about to do,
+  especially anything with `sudo`.
+- **Keep what you like.** Config changes (in `~/.config`) survive updates. Changes to the bar panels or
+  the launcher are edits to this repo's source; fork it and commit them there, because
+  `omarchy-macos update` stops rather than overwrite local source changes.
+- **Share it.** Made a theme or a fix others would like? See [CONTRIBUTING.md](../CONTRIBUTING.md).
+
+## By hand
 
 ## Workspaces and app routing
 `~/.config/rift/config.toml`
@@ -48,8 +87,23 @@ The width and style are in `borders()` in `~/.local/bin/theme` (`width=4.0`, `st
 ## Terminal
 `~/.config/alacritty/alacritty.toml`. Don't edit `themes/current.toml`; `theme` writes it.
 
+## Shell and prompt
+`~/.zshrc` sources Omarchy's shell (`~/.config/omarchy-macos/shell.zsh`) first, so anything you add
+after it wins: aliases, functions, `export`s. The prompt is Omarchy's Starship config,
+`~/.config/starship.toml`.
+
+## Neovim
+`~/.config/nvim` is LazyVim with Omarchy's files. Add plugins as files in `lua/plugins/`, options in
+`lua/config/options.lua`, keymaps in `lua/config/keymaps.lua`. Updates refresh only Omarchy's own
+files, and the colorscheme follows `theme set`.
+
+## Themes
+Make your own in `~/.config/themes/<name>/`: see [Making a theme](themes.md#making-a-theme).
+
 ## Panels and launcher
-Both are SwiftUI apps in this repo. Edit the source, then rebuild:
+Both are SwiftUI apps in this repo. Launcher commands are `Cmd(…)` entries in
+`src/omacast/Sources/Catalog.swift`; each panel is a SwiftUI view in `src/barpanel/Sources/`. Edit the
+source, then rebuild:
 ```sh
 zsh ~/.local/share/omarchy-macos/src/barpanel/build.sh && launchctl kickstart -k gui/$(id -u)/local.barpanel
 zsh ~/.local/share/omarchy-macos/src/omacast/build.sh  && launchctl kickstart -k gui/$(id -u)/local.omacast
