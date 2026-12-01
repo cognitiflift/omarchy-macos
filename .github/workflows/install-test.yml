@@ -1,0 +1,61 @@
+name: Install test
+
+# Runs the README install on fresh GitHub-hosted Macs, one per macOS version, and keeps the log,
+# `omarchy-macos doctor` and a screenshot of the desktop. Run it from the Actions tab before a
+# release. The runners already have Homebrew and the Command Line Tools; everything else is
+# installed from scratch.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  install:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-14, macos-15, macos-26]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Clone to where the README puts it
+        run: |
+          mkdir -p ~/.local/share
+          git clone --quiet "$GITHUB_WORKSPACE" ~/.local/share/omarchy-macos
+          sw_vers; uname -m
+
+      - name: Install (README command, default answers)
+        run: |
+          set -o pipefail
+          ~/.local/share/omarchy-macos/install.sh --yes 2>&1 | tee install.log
+
+      - name: Doctor
+        if: always()
+        run: |
+          export PATH="$HOME/.local/bin:/opt/homebrew/bin:$PATH"
+          omarchy-macos doctor 2>&1 | tee doctor.log || true
+
+      - name: Screenshot
+        if: always()
+        run: |
+          sleep 20
+          screencapture -x desktop.png || true
+
+      - name: Collect logs
+        if: always()
+        run: |
+          mkdir -p out
+          cp install.log doctor.log desktop.png out/ 2>/dev/null || true
+          cp ~/.local/state/omarchy-macos/*.log out/ 2>/dev/null || true
+          cp /tmp/barpanel_*.log /tmp/omacast_*.log out/ 2>/dev/null || true
+          ls -la out
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: install-${{ matrix.os }}
+          path: out/
+          retention-days: 14
