@@ -137,6 +137,20 @@ cmd_uninstall() {
     "<dict><key>enabled</key><true/><key>value</key><dict><key>parameters</key><array><integer>65535</integer><integer>49</integer><integer>1048576</integer></array><key>type</key><string>standard</string></dict></dict>"
   /System/Library/PrivateFrameworks/SystemAdministration.framework/Resources/activateSettings -u 2>/dev/null
   ok "menu bar and Spotlight's ⌘Space restored"
+  local dockbak="$HOME/.local/state/omarchy-macos/dock-backup.plist"
+  if [[ -f $dockbak ]]; then
+    defaults import com.apple.dock "$dockbak"
+  else
+    for k in autohide autohide-delay autohide-time-modifier tilesize; do defaults delete com.apple.dock $k 2>/dev/null; done
+  fi
+  defaults delete com.apple.dock launchanim 2>/dev/null
+  for k in EnableTilingByEdgeDrag EnableTopTilingByEdgeDrag EnableStandardClickToShowDesktop StandardHideWidgets HideDesktop; do
+    defaults delete com.apple.WindowManager $k 2>/dev/null
+  done
+  defaults delete NSGlobalDomain NSAutomaticWindowAnimationsEnabled 2>/dev/null
+  defaults delete NSGlobalDomain NSWindowResizeTime 2>/dev/null
+  killall Dock 2>/dev/null
+  ok "Dock, window animations, macOS tiling and the desktop restored"
   if [[ -x /usr/local/libexec/theme-chrome-policy ]]; then
     info "Chrome theming: remove with  sudo rm /usr/local/libexec/theme-chrome-policy /etc/sudoers.d/theme-chrome"
   fi

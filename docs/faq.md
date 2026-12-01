@@ -39,8 +39,12 @@ Homebrew in `/opt/homebrew`.
 ### What does it change about macOS itself?
 The installer asks before each of these:
 - <kbd>⌘Space</kbd> opens OmaCast instead of Spotlight.
-- The menu bar and Dock auto-hide, since the top bar replaces the menu bar. The Dock's old layout
+- The menu bar and Dock hide, since the top bar replaces the menu bar. The Dock shrinks to a sliver
+  that never slides out, and its pinned apps are cleared (the launcher opens apps); its old layout
   is saved first.
+- Windows open and resize without macOS's zoom animation, apps don't bounce in the Dock, macOS's own
+  edge-drag tiling is turned off (Rift tiles), clicking the wallpaper no longer sweeps windows away,
+  desktop icons and widgets are hidden, and the Quick Note hot corner is turned off.
 - Chrome's toolbar follows the theme (only if Chrome is installed; needs your password once).
 
 While Rift runs, <kbd>⌘Tab</kbd> cycles workspaces instead of apps. `omarchy-macos uninstall` puts

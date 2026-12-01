@@ -5,6 +5,15 @@ and the project uses [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Added
+- **More of macOS set up at install** (asked, default yes): no window open/resize animations, no Dock
+  bounce, macOS's edge-drag tiling off, click-wallpaper-to-show-desktop off, desktop icons and
+  widgets hidden, the Quick Note hot corner off.
+
+### Fixed
+- `omarchy-macos uninstall` now restores the Dock (from the backup taken at install), which the docs
+  promised but it didn't do.
+
 ### Changed
 - **Make it yours**: a README section and a guide to customizing by hand or by asking an AI agent,
   with example prompts; customizing.md now covers the shell, prompt, Neovim and themes too.

@@ -204,6 +204,24 @@ step_macos() {
     killall Dock 2>/dev/null || true
     ok "menu bar + Dock hidden, Spaces keep their order"
   fi
+  if ask "Make windows snappy and keep macOS's own tiling and desktop out of the way?" y; then
+    # Rift tiles, so macOS's edge-drag tiling would fight it; no zoom when windows open or resize,
+    # no Dock bounce, and clicking the wallpaper doesn't sweep every window aside. Desktop icons
+    # and widgets are hidden (Finder still shows the Desktop folder). Uninstall resets all of these.
+    defaults write com.apple.WindowManager EnableTilingByEdgeDrag -bool false
+    defaults write com.apple.WindowManager EnableTopTilingByEdgeDrag -bool false
+    defaults write com.apple.WindowManager EnableStandardClickToShowDesktop -bool false
+    defaults write com.apple.WindowManager StandardHideWidgets -bool true
+    defaults write com.apple.WindowManager HideDesktop -bool true
+    defaults write NSGlobalDomain NSAutomaticWindowAnimationsEnabled -bool false
+    defaults write NSGlobalDomain NSWindowResizeTime -float 0.001
+    defaults write com.apple.dock launchanim -bool false
+    # the bottom-right hot corner opens Quick Note by default; turn it off unless you set your own
+    local br; br=$(defaults read com.apple.dock wvous-br-corner 2>/dev/null || echo 14)
+    [[ $br == 14 ]] && defaults write com.apple.dock wvous-br-corner -int 1
+    killall Dock 2>/dev/null || true
+    ok "snappy windows, macOS tiling off, clean desktop"
+  fi
 }
 
 # ================================================================ 7. theme + chrome

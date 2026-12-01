@@ -32,6 +32,10 @@
      rearranging themselves, which tiling depends on. The Dock never slides out, and is emptied
      of pinned apps and shrunk to a sliver, because Mission Control always shows it. The old layout
      is saved to `~/.local/state/omarchy-macos/dock-backup.plist`.
+   - *Make windows snappy and keep macOS's own tiling and desktop out of the way?* No zoom animation
+     when windows open or resize, no Dock bounce, macOS's edge-drag tiling off (it would fight Rift),
+     clicking the wallpaper no longer sweeps windows aside, desktop icons and widgets hidden, and the
+     Quick Note hot corner off (only if you haven't set your own).
    - *Recolor Chrome too?* Only asked if Chrome is installed. Needs your password once.
 5. **Grant permissions** when macOS asks (see below), then **log out and back in** once so every
    service starts cleanly.
