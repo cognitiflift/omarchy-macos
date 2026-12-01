@@ -9,7 +9,7 @@ and the project uses [Semantic Versioning](https://semver.org/).
 - **More of macOS set up at install** (asked, default yes): no window open/resize animations, no Dock
   bounce, macOS's edge-drag tiling off, click-wallpaper-to-show-desktop off, desktop icons and
   widgets hidden, the Quick Note hot corner off.
-- **Mission Control off** at install (asked): its gestures, its shortcuts (⌃↑, ⌃↓, F3) and the
+- **Mission Control off** at install (asked): its gestures, its shortcuts (⌃↑, ⌃↓; the F3 key still works) and the
   Launchpad pinch. Uninstall restores your previous gesture settings and the shortcuts.
 
 ### Fixed

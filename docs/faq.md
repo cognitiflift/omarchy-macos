@@ -46,8 +46,8 @@ The installer asks before each of these:
   edge-drag tiling is turned off (Rift tiles), clicking the wallpaper no longer sweeps windows away,
   desktop icons and widgets are hidden, and the Quick Note hot corner is turned off.
 - Mission Control is turned off, since Omarchy has none: its trackpad gestures (swipe up, and swipe
-  down for App Exposé), its keys (<kbd>⌃↑</kbd>, <kbd>⌃↓</kbd> and the F3 Mission Control key) and the
-  Launchpad pinch. Workspaces are switched from the keyboard instead.
+  down for App Exposé), its shortcuts (<kbd>⌃↑</kbd>, <kbd>⌃↓</kbd>) and the Launchpad pinch. The F3
+  Mission Control key still works, for when you need it.
 - Chrome's toolbar follows the theme (only if Chrome is installed; needs your password once).
 
 While Rift runs, <kbd>⌘Tab</kbd> cycles workspaces instead of apps. `omarchy-macos uninstall` puts

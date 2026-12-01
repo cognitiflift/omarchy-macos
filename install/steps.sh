@@ -240,7 +240,7 @@ step_macos() {
       if [[ $d == com.apple.dock ]]; then defaults write $d $k -bool false; else defaults write $d $k -int 0; fi
     done
     # Mission Control's keyboard shortcuts: ⌃↑ (32, with ⇧ 34) and ⌃↓ for the app's windows (33, 35).
-    # Same keys as macOS's defaults, just switched off; the F3 Mission Control key goes with ⌃↑.
+    # Same keys as macOS's defaults, just switched off. The F3 Mission Control key keeps working.
     local id p
     for id p in 32 "126 8650752" 34 "126 8781824" 33 "125 8650752" 35 "125 8781824"; do
       defaults write com.apple.symbolichotkeys AppleSymbolicHotKeys -dict-add $id \
