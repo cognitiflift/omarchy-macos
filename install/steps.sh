@@ -32,6 +32,16 @@ step_preflight() {
 
 step_packages() {
   step "Installing packages (Brewfile)"
+  # Homebrew only loads packages from third-party taps once they're trusted. Trust exactly the two
+  # this needs, Rift and SketchyBar, not everything in their taps. (Older Homebrew has no `trust`.)
+  if $BREW trust --help >/dev/null 2>&1; then
+    local f
+    for f in acsandmann/tap/rift felixkratz/formulae/sketchybar; do
+      $BREW tap "${f%/*}" >/dev/null 2>&1 || true
+      $BREW trust --formula "$f" >/dev/null || die "Couldn't mark $f as trusted in Homebrew."
+    done
+    dim "trusted Rift and SketchyBar in Homebrew (third-party taps)"
+  fi
   $BREW bundle --file="$OM_REPO/Brewfile" || die "brew bundle failed — see the output above."
   ok "Rift, SketchyBar, Starship, media-control, Python, jq, btop, JetBrains Mono Nerd Font"
 

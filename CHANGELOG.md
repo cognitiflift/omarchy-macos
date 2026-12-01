@@ -13,6 +13,9 @@ and the project uses [Semantic Versioning](https://semver.org/).
   Launchpad pinch. Uninstall restores your previous gesture settings and the shortcuts.
 
 ### Fixed
+- **Fresh installs failed** with current Homebrew, which won't install from third-party taps until
+  they're trusted: the installer now trusts exactly Rift and SketchyBar first. Found by the new
+  install test (`.github/workflows/install-test.yml`), which installs on fresh macOS 14, 15 and 26.
 - `omarchy-macos uninstall` now restores the Dock (from the backup taken at install), which the docs
   promised but it didn't do.
 
