@@ -94,13 +94,15 @@ func pushBluetooth() {
          "icon.color=\(Palette.shared.argb("foreground", 0xCBE0F0, alpha: on ? "ff" : "80"))"])
   }
 }
+/// The bar's weather icon (hidden until hovered, like the night light: weather.sh shows it). The
+/// state file holds the summary line; weather.sh reads whether there's a report from it.
 func pushWeather() {
   let w = Weather.shared
-  if w.temp != nil {
-    bar(["--set", "weather", "drawing=on", "icon=\(G(Weather.glyph(w.code, day: w.isDay)))"])
-  } else {
-    bar(["--set", "weather", "drawing=off"])
-  }
+  try? FileManager.default.createDirectory(at: stateDir, withIntermediateDirectories: true)
+  let f = stateDir.appendingPathComponent("weather")
+  if w.now != nil { try? (w.statusLine + "\n").write(to: f, atomically: true, encoding: .utf8) }
+  else if !FileManager.default.fileExists(atPath: f.path) { FileManager.default.createFile(atPath: f.path, contents: nil) }
+  bar(["--set", "weather", "icon=\(G(w.glyph))"])
 }
 func pushBrightness() {
   let b = Display.brightness ?? 0.5
@@ -240,6 +242,8 @@ final class PanelController {
     w.makeKeyAndOrderFront(nil)
     w.orderFrontRegardless()
     if let item = items[name] { bar(["--set", item, "background.drawing=on", "background.color=\(Palette.shared.argb("accent", 0x0FC5ED, alpha: "e6"))"]) }
+    // the weather icon is hidden until hovered: keep it shown while its panel is open
+    if name == "weather" { bar(["--set", "weather", "icon.color=\(Palette.shared.argb("foreground", 0xCBE0F0))"]) }
     installMonitors()
   }
 
@@ -312,6 +316,7 @@ final class PanelController {
     guard let w = window else { return }
     if outside, let c = current { lastClosed = (c, Date()) }
     if let c = current, let item = items[c] { bar(["--set", item, "background.drawing=off"]) }
+    if current == "weather" { bar(["--set", "weather", "icon.color=\(HIDDEN)"]); Weather.shared.cancelEditing() }
     removeMonitors()
     // Give focus back after typing in a panel, unless a click elsewhere already chose the next app
     if let p = previousApp { previousApp = nil; if !outside && NSApp.isActive { p.activate() } }
@@ -342,10 +347,13 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     MediaModel.shared.start()
     AgentsModel.shared.start()
     Levels.shared.start()
+    Weather.shared.onUpdate = { pushWeather() }
+    Weather.shared.start()
     timers.append(Timer.scheduledTimer(withTimeInterval: 60, repeats: true) { _ in pushIndicators(); pushBluetooth(); pushBrightness(); PanelController.shared.warmCenters() })
     btNote = IOBluetoothDevice.register(forConnectNotifications: self, selector: #selector(btConnected(_:device:)))
     NSWorkspace.shared.notificationCenter.addObserver(forName: NSWorkspace.didWakeNotification, object: nil, queue: .main) { _ in
       pushIndicators(); pushBluetooth()
+      DispatchQueue.main.asyncAfter(deadline: .now() + 5) { Weather.shared.refresh() }   // after Wi-Fi rejoins
     }
   }
 
@@ -372,12 +380,25 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         Display.setBrightness((Display.brightness ?? 0.5) + (up ? 0.0625 : -0.0625)); pushBrightness()
       case "theme":
         Palette.shared.reload()
+        pushWeather()
         let open = PanelController.shared.current
         PanelController.shared.close(animated: false)
         pushIndicators(); pushBluetooth(); pushBrightness()
         if let open { PanelController.shared.open(open) }
       case "media": if p.count > 1 { MediaModel.shared.action(p[1]) }
       case "agents": AgentsModel.shared.refresh()
+      case "weather":   // weather refresh | status (Omarchy's middle and right click) | edit (set the city)
+        if p.count > 1, p[1] == "edit" {
+          if PanelController.shared.current != "weather" { PanelController.shared.open("weather") }
+          Weather.shared.startEditing()
+          PanelController.shared.takeKeyboard()
+          DispatchQueue.main.asyncAfter(deadline: .now() + 0.1) { Weather.shared.focusField += 1 }
+        } else if p.count > 1, p[1] == "status" {
+          let script = "display notification (item 1 of argv) with title \"Weather\""
+          let t = Process(); t.executableURL = URL(fileURLWithPath: "/usr/bin/osascript")
+          t.arguments = ["-e", "on run argv", "-e", script, "-e", "end run", Weather.shared.statusLine]
+          try? t.run()
+        } else { Weather.shared.refresh() }
       case "osd":   // osd <icon: volume|brightness|keyboard|mic|0xGLYPH> <percent>  (like `omarchy osd -i … -p …`)
         if p.count > 2, let pct = Int(p[2]) {
           let named: [String: UInt32] = ["brightness": 0xF0379, "display": 0xF0379, "keyboard": 0xF030C,

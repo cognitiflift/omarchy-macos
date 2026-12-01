@@ -41,7 +41,7 @@ sketchybar --add item workspaces left \
            --set workspaces drawing=off updates=on script="$PLUGIN_DIR/workspaces.sh" \
            --subscribe workspaces rift_update front_app_switched system_woke display_change
 
-# ================= CENTER: night light | clock =================
+# ================= CENTER: night light | clock | weather =================
 # Night light: Omarchy indicator — always hidden until
 # you hover its spot (bright when on, 45% when off). Click to toggle.
 sketchybar --add item ind.night center \
@@ -55,6 +55,15 @@ sketchybar --add item clock center \
                        update_freq=10 script="$PLUGIN_DIR/clock.sh" \
                        click_script='[[ $BUTTON == right ]] && '"$PLUGIN_DIR"'/clock.sh cycle || '"$BP"' toggle clock' \
            --subscribe clock system_woke
+
+# Weather: Omarchy's weather widget, right of the clock. Hidden until you hover its spot, like the
+# night light; BarPanel keeps the icon on the current conditions. Click: forecast panel.
+# Right-click: a one-line summary. Middle-click: refresh.
+sketchybar --add item weather center \
+           --set weather icon=$'\Ue33d' icon.color=0x00000000 icon.width=$(( SLOT - 6 )) label.drawing=off \
+                         script="$PLUGIN_DIR/weather.sh" \
+                         click_script='case $BUTTON in right) '"$BP"' weather status ;; other) '"$BP"' weather refresh ;; *) '"$BP"' toggle weather ;; esac' \
+           --subscribe weather mouse.entered mouse.exited
 
 # ================= RIGHT: bluetooth, audio, network, monitor, power (added right-to-left) =================
 sketchybar --add item battery right \

@@ -917,15 +917,138 @@ struct DisplayPanel: View {
   }
 }
 
-// MARK: - Weather (not on the bar; kept for the command)
+// MARK: - Weather (Omarchy's shell/plugins/panels/weather/Panel.qml)
 
 struct WeatherPanel: View {
   @ObservedObject var w = Weather.shared
+  @FocusState private var fieldFocused: Bool
+
   var body: some View {
-    PanelCard(width: 380) {
-      OHero(icon: Weather.glyph(w.code, day: w.isDay), title: w.temp.map { "\(Int($0.rounded()))°" } ?? "Weather",
-            meta: w.temp != nil ? Weather.describe(w.code) : (w.status ?? "Loading…"))
+    PanelCard(width: 480) {
+      hero.onChange(of: w.focusField) { _ in fieldFocused = true }
+      if w.editing && !w.saving && !w.suggestions.isEmpty { suggestions }
+      if w.now == nil {
+        Text(w.failed ? "Weather unavailable" : "Fetching forecast…")
+          .font(T.font(11)).italic().foregroundStyle(T.darker(1.5))
+      }
+      if !w.days.isEmpty {
+        OSeparator()
+        forecast
+      }
     }
+  }
+
+  // Hero: big icon + temperature on the left; location and stats stacked on the right.
+  var hero: some View {
+    HStack(alignment: .center, spacing: 0) {
+      HStack(alignment: .center, spacing: px(16)) {
+        Glyph(w.glyph, size: 64).offset(y: px(5)).opacity(w.now == nil ? 0.4 : 1)
+        HStack(alignment: .top, spacing: px(2)) {
+          Text(w.now.map { w.tempText($0.temp) } ?? "—").font(T.font(56, .bold))
+          if w.now != nil { Text(w.unit).font(T.font(24)).padding(.top, px(10)) }
+        }
+        .fixedSize()
+      }
+      .padding(.leading, px(16))
+      Spacer(minLength: px(12))
+      VStack(alignment: .leading, spacing: px(12)) {
+        if w.editing { locationField } else if !w.placeName.isEmpty { locationRow }
+        if let n = w.now {
+          HStack(alignment: .top, spacing: px(36)) {
+            stat("FEELS", w.tempText(n.feels) + w.unit)
+            stat("WIND", w.windText)
+            stat("HUMID", "\(Int(n.humidity.rounded()))%")
+          }
+        }
+      }
+      .frame(minWidth: px(190), alignment: .leading)
+      .padding(.trailing, px(20))
+    }
+  }
+
+  var locationRow: some View {
+    HStack(spacing: px(6)) {
+      Glyph(0xF041, size: 12, color: T.darker(1.4))   // nf-fa-map_marker
+      Text(w.placeName.uppercased()).font(T.font(12)).tracking(1).foregroundStyle(T.darker(1.4)).lineLimit(1)
+    }
+    .contentShape(Rectangle())
+    .onTapGesture { edit() }
+    .help("Change location")
+  }
+
+  var locationField: some View {
+    HStack(spacing: px(2)) {
+      TextField("Search city", text: $w.query)
+        .textFieldStyle(.plain).font(T.font(12))
+        .focused($fieldFocused)
+        .disabled(w.saving)
+        .onSubmit { w.commit() }
+        .onKeyPress(.downArrow) { if w.selected < w.suggestions.count - 1 { w.selected += 1 }; return .handled }
+        .onKeyPress(.upArrow) { if w.selected > 0 { w.selected -= 1 }; return .handled }
+        .onKeyPress(.escape) { w.cancelEditing(); return .handled }
+      if w.saving {
+        Glyph(0xF0996, size: 11, color: T.darker(1.4)).frame(width: px(22))   // nf-md-loading
+      } else {
+        if w.configured != nil {
+          OIconButton(icon: 0xF01A4, size: 12, help: "Use automatic location") { w.useAutomatic() }   // nf-md-crosshairs_gps
+        }
+        OIconButton(icon: 0x2715, size: 11, help: "Cancel") { w.cancelEditing() }
+      }
+    }
+    .padding(.leading, px(8)).frame(height: px(28))
+    .overlay(Rectangle().strokeBorder(T.fg.opacity(0.4), lineWidth: 1))
+    .frame(width: px(230))
+  }
+
+  var suggestions: some View {
+    VStack(spacing: 0) {
+      ForEach(Array(w.suggestions.enumerated()), id: \.offset) { i, p in
+        ORow(current: i == w.selected, vPad: 6, hPad: 16, action: { w.pick(p) }) {
+          Text(p.name).font(T.font(12)).lineLimit(1)
+          if let r = p.region, !r.isEmpty {
+            Text(r).font(T.font(11)).foregroundStyle(T.darker(1.5)).lineLimit(1).padding(.leading, px(8))
+          }
+          Spacer(minLength: 0)
+        }
+      }
+    }
+  }
+
+  // Forecast: each day's icon left of its name and high / low, the row centred.
+  var forecast: some View {
+    HStack(spacing: px(44)) {
+      ForEach(w.days) { d in
+        HStack(spacing: px(10)) {
+          Glyph(Weather.glyph(d.code), size: 24)
+          VStack(alignment: .leading, spacing: px(2)) {
+            Text(dayName(d.date)).font(T.font(10)).tracking(1).foregroundStyle(T.darker(1.4))
+            HStack(spacing: px(6)) {
+              Text(w.tempText(d.hi) + "°").font(T.font(12))
+              Text(w.tempText(d.lo) + "°").font(T.font(12)).foregroundStyle(T.darker(1.5))
+            }
+          }
+        }
+      }
+    }
+    .frame(maxWidth: .infinity)
+  }
+
+  func stat(_ label: String, _ value: String) -> some View {
+    VStack(alignment: .leading, spacing: px(5)) {
+      Text(label).font(T.font(11)).tracking(1).foregroundStyle(T.darker(1.5))
+      Text(value).font(T.font(14)).lineLimit(1).fixedSize()
+    }
+  }
+
+  func dayName(_ d: Date) -> String {
+    let f = DateFormatter(); f.dateFormat = "EEEE"
+    return f.string(from: d).uppercased()
+  }
+
+  func edit() {
+    w.startEditing()
+    PanelController.shared.takeKeyboard()
+    DispatchQueue.main.asyncAfter(deadline: .now() + 0.05) { w.focusField += 1 }
   }
 }
 

@@ -6,6 +6,10 @@ and the project uses [Semantic Versioning](https://semver.org/).
 ## [Unreleased]
 
 ### Added
+- **Weather**, Omarchy's widget: an icon right of the clock, hidden until you hover its spot like the
+  night light. Its panel has Omarchy's layout (big icon and temperature; feels, wind and humidity;
+  the next three days) and a city search. No Location permission: the city you set, else
+  geo.omarchy.org's guess. Right-click for a summary, middle-click to refresh.
 - **More of macOS set up at install** (asked, default yes): no window open/resize animations, no Dock
   bounce, macOS's edge-drag tiling off, click-wallpaper-to-show-desktop off, desktop icons and
   widgets hidden, the Quick Note hot corner off.

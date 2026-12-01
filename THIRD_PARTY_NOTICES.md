@@ -56,4 +56,6 @@ Optional, with `--with-apps`: [Google Chrome](https://www.google.com/chrome/) an
 Free public APIs, called only when the feature is used: exchange rates from
 [open.er-api.com](https://www.exchangerate-api.com/docs/free) (the launcher's currency converter),
 speed tests against [Cloudflare](https://speed.cloudflare.com), and weather from
-[Open-Meteo](https://open-meteo.com) (code present, not yet enabled).
+[Open-Meteo](https://open-meteo.com), with the city from Omarchy's [geo.omarchy.org](https://geo.omarchy.org)
+when you haven't set one. The weather panel's design, icons and wording are Omarchy's
+(`shell/plugins/panels/weather`, MIT).

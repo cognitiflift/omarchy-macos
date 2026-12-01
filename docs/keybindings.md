@@ -64,6 +64,7 @@ Empty workspaces can't be switched to, as in Omarchy: <kbd>⌥E</kbd> does nothi
 |---|---|---|
 | Workspace number | go there (on the active one: cycle its layout) | scroll: previous / next |
 | Clock | calendar | right-click: change the clock format |
+| Weather (hover right of the clock) | forecast panel; click the city to change it | right-click: summary · middle-click: refresh |
 | Volume | audio panel | right-click: mute · scroll: ±5% |
 | Display | display panel | scroll: brightness |
 | Now Playing ♪ | media panel | middle-click: play/pause · scroll: previous/next track |

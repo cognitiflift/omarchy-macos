@@ -61,7 +61,9 @@ pasting) is recommended, and Location (Wi-Fi network names) is optional. See the
 
 ### Does it collect any data?
 No telemetry. The only network calls are the install itself (Homebrew, GitHub), currency rates for
-the launcher's converter, and the speed test when you run one. The agents panel reads Claude Code's
+the launcher's converter, the speed test when you run one, and the weather every 15 minutes: Open-Meteo
+for the forecast, and Omarchy's geo.omarchy.org to find your city unless you set one (like any
+website, both see your IP address). The agents panel reads Claude Code's
 usage from local files and never sends it anywhere. Clipboard history is stored locally, and copies
 that password managers mark as secret are never recorded.
 

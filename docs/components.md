@@ -45,8 +45,13 @@ How the pieces fit together, and where each one lives once installed.
 - **Source:** [src/barpanel](../src/barpanel). Built to `~/Applications/BarPanel.app`, run by the
   `local.barpanel` LaunchAgent.
 - Draws every panel with Omarchy's metrics (from `shell/Ui/*.qml`): calendar, audio, network,
-  Bluetooth, power, display, media, agents and the theme picker. (A weather panel exists in the
-  source but has no bar item yet.)
+  Bluetooth, power, display, weather, media, agents and the theme picker.
+- **Weather** (Omarchy's `omarchy.weather`): the bar icon right of the clock is hidden until you hover
+  its spot, like the night light. The location is the city you set in the panel (saved in
+  `~/.local/state/omarchy-macos/weather.json`, Omarchy's format), else wherever
+  [geo.omarchy.org](https://geo.omarchy.org) places your network, so it needs no Location permission.
+  Conditions and the 3-day forecast come from [Open-Meteo](https://open-meteo.com), every 15 minutes
+  and on wake.
 - Reads the palette from `~/.local/state/theme/palette.json`.
 - **IPC:** `bp <command>` is a ~30 KB C client that posts a distributed notification, used for
   instant clicks. `barpanel <command>` does the same with more commands, e.g. `kbd +` for the
