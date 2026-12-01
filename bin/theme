@@ -378,7 +378,14 @@ function run(argv) {
   ObjC.import('AppKit');
   const url = $.NSURL.fileURLWithPath(argv[0]), ws = $.NSWorkspace.sharedWorkspace, s = $.NSScreen.screens;
   for (let i = 0; i < s.count; i++) ws.setDesktopImageURLForScreenOptionsError(url, s.objectAtIndex(i), $({}), null);
-  return ws.desktopImageURLForScreen($.NSScreen.mainScreen).path.js;
+  // macOS reports the new picture a moment later: wait up to a second for it
+  let now = "";
+  for (let t = 0; t < 10; t++) {
+    now = ws.desktopImageURLForScreen($.NSScreen.mainScreen).path.js;
+    if (now === argv[0]) break;
+    delay(0.1);
+  }
+  return now;
 }""", path], capture_output=True, text=True).stdout.strip()
             return bool(r) and os.path.realpath(r) == os.path.realpath(path)
         ok = set_picture(out)
