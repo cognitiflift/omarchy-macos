@@ -73,6 +73,7 @@ macOS asks the first time each part needs something. You can also grant them up 
 |---|---|---|
 | Accessibility | **Rift** (moving windows, keybinds) | **required** |
 | Accessibility | **OmaCast** (pasting from clipboard history and emoji) | recommended |
+| Bluetooth | **BarPanel** (the bar's Bluetooth icon and panel); asked the first time it starts | recommended |
 | Location | **BarPanel** (Wi-Fi network names) | optional |
 | Automation | **BarPanel** → System Events (dark mode, restart/shut down), Music/Spotify | asked when used |
 | Screen Recording | **SketchyBar** (only to mirror other apps' menu-bar icons in the tray) | optional |

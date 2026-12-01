@@ -299,7 +299,8 @@ step_permissions() {
       Accessibility       Rift  (tiling, keybinds)          ← required
                           OmaCast (paste from clipboard history / emoji)
       Screen Recording    SketchyBar (only for app icons in the tray — optional)
-      Location            BarPanel (weather + Wi-Fi network names — optional)
+      Bluetooth           BarPanel (the bar's Bluetooth icon and panel — asked at first start)
+      Location            BarPanel (Wi-Fi network names — optional)
       Automation          BarPanel → System Events, Music, Spotify (asked when used)
 EOF
   if ask "Open the Accessibility settings now?" y; then
