@@ -53,8 +53,14 @@ step_packages() {
   if [[ ! -d /Applications/Alacritty.app ]]; then
     info "Downloading Alacritty (official GitHub release)…"
     local tag dmg mnt
-    tag="$(curl -fsSL https://api.github.com/repos/alacritty/alacritty/releases/latest | /usr/bin/python3 -c 'import json,sys; print(json.load(sys.stdin)["tag_name"])')" \
-      || die "Could not reach GitHub to download Alacritty."
+    # The latest tag from where github.com/…/releases/latest redirects (no API, so no rate limit),
+    # else from the API.
+    tag="$(curl -fsSLI -o /dev/null -w '%{url_effective}' https://github.com/alacritty/alacritty/releases/latest 2>/dev/null)"
+    tag="${tag##*/tag/}"
+    if [[ $tag != v[0-9]* ]]; then
+      tag="$(curl -fsSL https://api.github.com/repos/alacritty/alacritty/releases/latest | /usr/bin/python3 -c 'import json,sys; print(json.load(sys.stdin)["tag_name"])')" \
+        || die "Could not reach GitHub to download Alacritty."
+    fi
     dmg="$(mktemp -d)/Alacritty.dmg"
     curl -fsSL -o "$dmg" "https://github.com/alacritty/alacritty/releases/download/$tag/Alacritty-$tag.dmg" || die "Alacritty download failed."
     mnt="$(hdiutil attach -nobrowse -readonly "$dmg" | awk -F'\t' '/\/Volumes\//{print $NF; exit}')"

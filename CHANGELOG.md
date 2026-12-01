@@ -13,6 +13,8 @@ and the project uses [Semantic Versioning](https://semver.org/).
   Launchpad pinch. Uninstall restores your previous gesture settings and the shortcuts.
 
 ### Fixed
+- Downloading Alacritty no longer depends on GitHub's API, whose anonymous rate limit made the
+  install fail on shared networks.
 - On a fresh Mac, the first theme couldn't write the window-border colors (missing folder), and
   the wallpaper needed an extra Automation permission: it's now set directly, with no prompt.
 - The installer's permission list now includes Bluetooth (BarPanel asks at first start).
