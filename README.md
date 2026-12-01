@@ -13,7 +13,7 @@ Tiling workspaces · an Omarchy top bar with real panels · a Raycast-style laun
 ![Apple silicon](https://img.shields.io/badge/Apple%20silicon-arm64-black)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
-[Install](#install) · [Status](#status) · [Screenshots](#screenshots) · [What you get](#what-you-get) · [Keybindings](docs/keybindings.md) · [Themes](docs/themes.md) · [FAQ](docs/faq.md) · [Docs](docs/README.md)
+[Why](#why-i-made-this) · [Install](#install) · [Status](#status) · [Screenshots](#screenshots) · [What you get](#what-you-get) · [Keybindings](docs/keybindings.md) · [Themes](docs/themes.md) · [FAQ](docs/faq.md) · [Docs](docs/README.md)
 
 <br>
 
@@ -21,13 +21,39 @@ Tiling workspaces · an Omarchy top bar with real panels · a Raycast-style laun
 
 </div>
 
-## Why
+## Why I made this
 
-Omarchy is a beautiful, keyboard-first Linux desktop. omarchy-macos brings the same experience to the
-Mac without fighting macOS: tiling windows on named workspaces, Omarchy's top bar and panels, its
-launcher, prompt, shell and editor setup, and its themes, all switching together. The bar, panels
-and launcher are native SwiftUI apps, not web views, and nothing needs System Integrity Protection
-turned off.
+I've always loved Linux, and Arch Linux most of all. Then [Omarchy](https://omarchy.org) came along:
+DHH's "beautiful, modern & opinionated" setup built on Arch and the
+[Hyprland](https://hypr.land) tiling window manager. I fell for all of it: the tiling, the themes
+that recolor everything at once, the top bar, the way the whole desktop is driven from the
+keyboard. It's opinionated, and that's part of what makes it so beautiful.
+
+I also love my Mac. Apple silicon is fast and silent, and macOS feels smooth in a way that's hard to
+give up: the trackpad, the displays, the sound, the battery. What macOS isn't good at is letting
+you make it your own: you get a wallpaper, an accent color and a few icon styles, but how windows
+are arranged, what the menu bar shows and how the desktop looks are Apple's call.
+
+So I tried running Omarchy natively on my MacBook Air M1, using the new
+[Omarchy Mac Installer](https://github.com/omacom/omarchy-mac-installer), which is built on
+[Asahi Linux](https://asahilinux.org). It's an amazing piece of work, and it's improving fast, but it wasn't
+ready to be my daily computer. Sound and the display gave me trouble. Some hardware isn't supported
+yet: Asahi's own [feature list](https://asahilinux.org/docs/platform/feature-support/m1/) for the M1
+MacBook Air still lists external displays over USB-C as work in progress, and Touch ID as
+not being worked on yet. And the trackpad never felt as smooth as it does on macOS.
+
+That made me ask a different question: instead of bringing Linux to the Mac, how far could I bring
+the Mac toward Omarchy? How close could macOS get to the Omarchy experience, without giving up what
+makes it a Mac, and without turning off its security? omarchy-macos is my answer, and an attempt to
+push past what default macOS lets you do: tiling windows on named workspaces, Omarchy's top bar and
+panels, its launcher, prompt, shell and editor setup, and its themes, all switching together. The
+bar, panels and launcher are native SwiftUI apps, not web views, and nothing needs System Integrity
+Protection turned off.
+
+None of this would exist without the people who built the real thing. Every bit of the design comes
+from DHH, the Omarchy contributors and Basecamp, and it runs on tools made by others: Rift,
+SketchyBar, JankyBorders, oma-cast, Alacritty and many more. They deserve the credit; see
+[Acknowledgements](#acknowledgements). I've just put the pieces together for macOS.
 
 > [!NOTE]
 > The defaults are **opinionated**: a terminal on `T`, a browser on `B`, an editor on `P`, and so
