@@ -372,15 +372,26 @@ def wallpaper(c, step=0):
         # NSWorkspace through JavaScript for Automation: every screen, and no Automation permission
         # (System Events needs one, so a fresh Mac would get a prompt and keep the old wallpaper).
         # The path goes in as an argument, never spliced into the script.
-        ok = subprocess.run(["/usr/bin/osascript", "-l", "JavaScript", "-e", """
+        def set_picture(path):   # → True if the main screen now shows it
+            r = subprocess.run(["/usr/bin/osascript", "-l", "JavaScript", "-e", """
 function run(argv) {
   ObjC.import('AppKit');
   const url = $.NSURL.fileURLWithPath(argv[0]), ws = $.NSWorkspace.sharedWorkspace, s = $.NSScreen.screens;
-  let done = 0;
-  for (let i = 0; i < s.count; i++) if (ws.setDesktopImageURLForScreenOptionsError(url, s.objectAtIndex(i), $({}), null)) done++;
-  return done;
-}""", out], capture_output=True, text=True).stdout.strip()
-        if not ok or ok == "0":
+  for (let i = 0; i < s.count; i++) ws.setDesktopImageURLForScreenOptionsError(url, s.objectAtIndex(i), $({}), null);
+  return ws.desktopImageURLForScreen($.NSScreen.mainScreen).path.js;
+}""", path], capture_output=True, text=True).stdout.strip()
+            return bool(r) and os.path.realpath(r) == os.path.realpath(path)
+        ok = set_picture(out)
+        if not ok and not out.lower().endswith((".jpg", ".jpeg", ".png", ".heic")):
+            # older macOS (15) won't use WebP as a desktop picture: use a JPEG copy, made once
+            WALLS.mkdir(parents=True, exist_ok=True)
+            jpg = WALLS / (Path(out).parent.parent.name + "-" + Path(out).stem + ".jpg")
+            if not jpg.exists():
+                sh("/usr/bin/sips", "-s", "format", "jpeg", "-s", "formatOptions", "90", out, "--out", str(jpg))
+            if jpg.exists():
+                out = str(jpg)
+                ok = set_picture(out)
+        if not ok:
             sh("/usr/bin/osascript", "-e", "on run argv", "-e",
                'tell application "System Events" to tell every desktop to set picture to POSIX file (item 1 of argv)',
                "-e", "end run", out)
