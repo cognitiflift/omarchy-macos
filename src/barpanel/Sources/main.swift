@@ -359,6 +359,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     DistributedNotificationCenter.default().addObserver(self, selector: #selector(command(_:)), name: kCommand, object: nil,
                                                         suspensionBehavior: .deliverImmediately)
     pushIndicators(); pushBluetooth(); pushBrightness(); PanelController.shared.warmCenters()
+    LocationAccess.shared.request()
     MediaModel.shared.start()
     AgentsModel.shared.start()
     Levels.shared.start()

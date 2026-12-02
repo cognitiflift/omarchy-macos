@@ -2,6 +2,7 @@ import AppKit
 import CoreAudio
 import AudioToolbox
 import CoreWLAN
+import CoreLocation
 import IOBluetooth
 import IOKit
 import IOKit.ps
@@ -215,6 +216,21 @@ enum Demo {
 struct NetInfo: Hashable { let ssid: String?; let rssiValue: Int; let secure: Bool; let enterprise: Bool }
 
 // MARK: - Wi-Fi
+
+/// macOS hides Wi-Fi network names (SSIDs) from apps without Location access, and only shows its
+/// permission prompt once an app asks for it.
+final class LocationAccess: NSObject, CLLocationManagerDelegate {
+  static let shared = LocationAccess()
+  private let mgr = CLLocationManager()
+  var granted: Bool { [.authorizedAlways, .authorized].contains(mgr.authorizationStatus) }
+  func request() {
+    mgr.delegate = self
+    if mgr.authorizationStatus == .notDetermined { mgr.requestWhenInUseAuthorization() }
+  }
+  func locationManagerDidChangeAuthorization(_ m: CLLocationManager) {
+    if granted { NotificationCenter.default.post(name: .init("BarPanelLocationGranted"), object: nil) }
+  }
+}
 
 enum WiFi {
   static var iface: CWInterface? { CWWiFiClient.shared().interface() }
