@@ -52,7 +52,8 @@ def target():
     display = next(d for d in q("displays") if d.get("is_active_context"))
     scale = display.get("backing_scale", 2.0)
     if not lay.get("tiled_windows"):
-        o = gaps.get("outer", {})
+        o = {**gaps.get("outer", {}),
+             **gaps.get("per_display", {}).get(display.get("uuid"), {}).get("outer", {})}
         dx, dy, dw, dh = rect(display["frame"])
         return (dx + o.get("left", 0), dy + o.get("top", 0),
                 dw - o.get("left", 0) - o.get("right", 0), dh - o.get("top", 0) - o.get("bottom", 0)), scale
