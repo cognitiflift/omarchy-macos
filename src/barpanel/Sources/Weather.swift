@@ -193,7 +193,7 @@ final class Weather: ObservableObject {
   var unit: String { imperial ? "°F" : "°C" }
   func tempText(_ c: Double) -> String { "\(Int(temp(c).rounded()))" }
   var windText: String { now.map { imperial ? "\(Int(($0.wind * 0.621371).rounded())) mph" : "\(Int($0.wind.rounded())) km/h" } ?? "" }
-  var placeName: String { configured?.name ?? place?.name ?? "" }
+  var placeName: String { place?.name ?? configured?.name ?? "" }   // the report's place (Lisbon in demo mode)
 
   /// Omarchy's `omarchy-weather-status` line, for the right-click notification.
   var statusLine: String {

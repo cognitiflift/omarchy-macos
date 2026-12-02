@@ -13,7 +13,7 @@ crop() {   # shot out max-size
   sips -Z $3 $2 >/dev/null
 }
 sips -Z 2400 -s format jpeg -s formatOptions 82 $RAW/desktop.png --out $IMG/desktop.jpg >/dev/null
-for p in clock audio network bluetooth power display agents; do crop panel-$p $IMG/panels/$p.png 1100; done
+for p in clock audio network bluetooth power display weather agents; do crop panel-$p $IMG/panels/$p.png 1100; done
 # The theme picker dims the whole screen, so it's cropped to the centred card instead
 sips -c 1340 1640 --cropOffset 360 600 $RAW/panel-themes.png --out $IMG/panels/themes.png >/dev/null
 sips -Z 1100 $IMG/panels/themes.png >/dev/null

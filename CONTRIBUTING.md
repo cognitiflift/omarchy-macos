@@ -73,6 +73,18 @@ of them. Check every image before committing it.
 Commit messages: short imperative subject (`Fix tray drawer collapsing on hover`), with details in
 the body if needed.
 
+## Versions and releases
+The project follows [Semantic Versioning](https://semver.org/). Until 1.0 it uses the convention
+Cargo and npm apply to `0.x` versions:
+
+- **Patch** (`0.2.0` → `0.2.1`): new features and fixes that keep existing setups working.
+- **Minor** (`0.2.x` → `0.3.0`): changes that break existing setups, such as a renamed config file,
+  a removed command or a keybinding that now does something else. Say how to adapt in the changelog.
+- **1.0.0**: when the install and configs are considered stable.
+
+To release: move the *Unreleased* notes in `CHANGELOG.md` under the new version and date, update
+`VERSION`, tag `vX.Y.Z` on `main`, and publish a GitHub release with those notes.
+
 ## Reporting bugs
 Use the bug report template. Please include `omarchy-macos doctor`, `sw_vers` and what you expected.
 

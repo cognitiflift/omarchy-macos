@@ -370,6 +370,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
       switch p.first {
       case "toggle": if p.count > 1 { PanelController.shared.toggle(p[1]) }
       case "close": PanelController.shared.close()
+      case "demo-changed": Weather.shared.refresh()   // demo mode: Lisbon, never your own city
       case "refresh": pushIndicators(); pushBluetooth(); pushBrightness(); PanelController.shared.warmCenters()
       case "night": Display.setNightShift(!Display.nightShift); pushIndicators()
       case "volume":

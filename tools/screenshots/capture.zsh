@@ -55,7 +55,7 @@ shot desktop 1
 
 # --- panels
 TRAY=$HOME/.config/sketchybar/plugins/tray.sh
-for p in clock audio network bluetooth power display agents themes; do
+for p in clock audio network bluetooth power display weather agents themes; do
   [[ $p == (bluetooth|display) ]] && { zsh $TRAY click; sleep 0.5; }
   barpanel toggle $p
   shot panel-$p 1.2

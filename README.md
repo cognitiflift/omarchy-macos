@@ -141,6 +141,10 @@ Every icon in the bar opens a native panel drawn with Omarchy's own sizes and co
     <td><img src="docs/images/panels/agents.png" alt="Agents panel"><br><sub><b>Agents</b>: Claude Code usage today and this week</sub></td>
     <td><img src="docs/images/panels/themes.png" alt="Theme picker"><br><sub><b>Theme picker</b>: every theme, previewed</sub></td>
   </tr>
+  <tr>
+    <td><img src="docs/images/panels/weather.png" alt="Weather panel"><br><sub><b>Weather</b>: now and the next three days; click the city to change it</sub></td>
+    <td></td>
+  </tr>
 </table>
 
 ### OmaCast, the launcher (<kbd>⌘Space</kbd>)
@@ -200,7 +204,8 @@ wallpaper and macOS's light/dark mode at once. A few of the 26:
 
 ### The top bar
 Workspaces on the left, the clock in the middle, status icons on the right, and a tray drawer
-(hover <kbd>‹</kbd>) for the rest. Click the Omarchy logo to open OmaCast.
+(hover <kbd>‹</kbd>) for the rest. Click the Omarchy logo to open OmaCast. As in Omarchy, the night
+light and the weather sit either side of the clock, hidden until you hover their spot.
 
 ### OmaCast
 - **Apps and commands:** fuzzy search, ranked by use

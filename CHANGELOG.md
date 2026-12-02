@@ -1,9 +1,12 @@
 # Changelog
 
 All notable changes are listed here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
-and the project uses [Semantic Versioning](https://semver.org/).
+and the project uses [Semantic Versioning](https://semver.org/); see
+[Versions and releases](CONTRIBUTING.md#versions-and-releases) for how versions are numbered before 1.0.
 
 ## [Unreleased]
+
+## [0.2.1] - 2026-12-02
 
 ### Added
 - **Weather**, Omarchy's widget: an icon right of the clock, hidden until you hover its spot like the
@@ -28,6 +31,8 @@ and the project uses [Semantic Versioning](https://semver.org/).
   install test (`.github/workflows/install-test.yml`), which installs on fresh macOS 15 and 26.
 - `omarchy-macos uninstall` now restores the Dock (from the backup taken at install), which the docs
   promised but it didn't do.
+- BarPanel's demo mode (used for screenshots) now switches the weather to its sample city at once,
+  instead of showing your own city until the next refresh.
 
 ### Changed
 - **Make it yours**: a README section and a guide to customizing by hand or by asking an AI agent,
@@ -152,6 +157,7 @@ First public version of my setup.
 - **Window borders:** JankyBorders built from source with a fix for borders lingering in Mission
   Control on macOS 27, using Omarchy's per-theme colors.
 
-[Unreleased]: https://github.com/prashantkoirala465/omarchy-macos/compare/v0.2.0...HEAD
+[Unreleased]: https://github.com/prashantkoirala465/omarchy-macos/compare/v0.2.1...HEAD
+[0.2.1]: https://github.com/prashantkoirala465/omarchy-macos/compare/v0.2.0...v0.2.1
 [0.2.0]: https://github.com/prashantkoirala465/omarchy-macos/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/prashantkoirala465/omarchy-macos/releases/tag/v0.1.0
