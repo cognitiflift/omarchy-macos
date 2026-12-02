@@ -8,8 +8,8 @@ and the project uses [Semantic Versioning](https://semver.org/); see
 
 ### Fixed
 - **The bar lines up with the notch.** On a notched MacBook the bar is now as tall as the notch
-  (32 px instead of 28), the clock sits right-aligned against its left edge instead of hiding behind
-  it, the weather and night-light icons sit on its right, and BarPanel's panels open flush below
+  (32 px instead of 28), the clock moves to the far right of the bar instead of hiding behind it,
+  the night-light and weather icons sit on either side of it, and BarPanel's panels open flush below
   it. Displays without a notch are unchanged.
 - **Workspace number keys (⌥1…9, ⌥⇧1…9) work on AZERTY keyboards.** Rift finds a key by the
   character it types without Shift, and on Belgian or French layouts the number row types

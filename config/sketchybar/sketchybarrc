@@ -51,7 +51,7 @@ sketchybar --add item workspaces left \
            --set workspaces drawing=off updates=on script="$PLUGIN_DIR/workspaces.sh" \
            --subscribe workspaces rift_update front_app_switched system_woke display_change
 
-# ================= CENTER: night light | clock | weather =================
+# ================= CENTER: night light | weather (clock too, without a notch) =================
 # Night light: Omarchy indicator — always hidden until
 # you hover its spot (bright when on, 45% when off). Click to toggle.
 sketchybar --add item ind.night center \
@@ -60,13 +60,7 @@ sketchybar --add item ind.night center \
                            click_script="$BP night; sleep 0.25; NAME=ind.night SENDER=mouse.entered $PLUGIN_DIR/indicator.sh" \
            --subscribe ind.night mouse.entered mouse.exited
 
-sketchybar --add item clock center \
-           --set clock icon.drawing=off label.padding_left=8 label.padding_right=8 \
-                       update_freq=10 script="$PLUGIN_DIR/clock.sh" \
-                       click_script='[[ $BUTTON == right ]] && '"$PLUGIN_DIR"'/clock.sh cycle || '"$BP"' toggle clock' \
-           --subscribe clock system_woke
-
-# Weather: Omarchy's weather widget, right of the clock. Hidden until you hover its spot, like the
+# Weather: Omarchy's weather widget, next to the night light. Hidden until you hover its spot, like the
 # night light; BarPanel keeps the icon on the current conditions. Click: forecast panel.
 # Right-click: a one-line summary. Middle-click: refresh.
 sketchybar --add item weather center \
@@ -75,18 +69,25 @@ sketchybar --add item weather center \
                          click_script='case $BUTTON in right) '"$BP"' weather status ;; other) '"$BP"' weather refresh ;; *) '"$BP"' toggle weather ;; esac' \
            --subscribe weather mouse.entered mouse.exited
 
-# On a notched display the centre group would sit behind the notch: put the clock on its left
-# (right-aligned, hugging the notch), keep the hover icons on its right, and balance the two sides
-# with a gap the width of the notch (+8 px each side: the notch is rounded) plus an invisible filler, so the notch stays centred.
+# On a notched display the centre group would sit behind the notch: keep the night-light and
+# weather hover icons on either side of it (same width, so the notch stays centred) and send the clock
+# to the far right of the bar instead (see the clock item below).
 if (( NOTCH_W > 0 )); then
-  CLOCK_W=230   # fits the longest clock format
   sketchybar --add item notch.gap center --set notch.gap width=$(( NOTCH_W + 16 )) icon.drawing=off label.drawing=off \
-             --add item notch.fill center --set notch.fill icon.drawing=off label.drawing=off width=$(( CLOCK_W - 2 * (SLOT - 6) )) \
-             --set clock label.width=$CLOCK_W label.align=right \
-             --reorder clock notch.gap weather ind.night notch.fill
+             --reorder ind.night notch.gap weather
 fi
 
 # ================= RIGHT: bluetooth, audio, network, monitor, power (added right-to-left) =================
+# Clock: centre of the bar, or the far right on a notched display (right items are added
+# right-to-left, so adding it first makes it the rightmost).
+if (( NOTCH_W > 0 )); then CLOCK_POS=right; else CLOCK_POS=center; fi
+sketchybar --add item clock $CLOCK_POS \
+           --set clock icon.drawing=off label.padding_left=8 label.padding_right=8 \
+                       update_freq=10 script="$PLUGIN_DIR/clock.sh" \
+                       click_script='[[ $BUTTON == right ]] && '"$PLUGIN_DIR"'/clock.sh cycle || '"$BP"' toggle clock' \
+           --subscribe clock system_woke
+(( NOTCH_W > 0 )) || sketchybar --reorder ind.night clock weather
+
 sketchybar --add item battery right \
            --set battery label.drawing=off update_freq=120 script="$PLUGIN_DIR/battery.sh" \
                          click_script='[[ $BUTTON == right ]] && '"$PLUGIN_DIR"'/battery.sh label || '"$BP"' toggle power' \
