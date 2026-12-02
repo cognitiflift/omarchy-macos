@@ -214,7 +214,11 @@ options=(
 
 "$HOME/.local/bin/borders" "${{options[@]}}"
 """)
-    sh("/bin/bash", str(rc))
+    # Don't wait: the running JankyBorders repaints every window (hidden workspaces too) before it
+    # answers, which held up the whole theme switch for 4-9 seconds.
+    env = dict(os.environ, PATH=f"{BREW}:{HOME}/.local/bin:/usr/bin:/bin:/usr/sbin:/sbin")
+    subprocess.Popen(["/bin/bash", str(rc)], env=env, stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL,
+                     stderr=subprocess.DEVNULL, start_new_session=True)
 
 
 def btop(c):
@@ -341,9 +345,24 @@ def zed(c):
 
 
 def macos(c):
-    dark = "true" if c["mode"] != "light" else "false"
-    sh("/usr/bin/osascript", "-e",
-       f'tell application "System Events" to tell appearance preferences to set dark mode to {dark}')
+    dark = c["mode"] != "light"
+    # Skip it when the mode already matches, and don't wait when it changes: System Events only
+    # answers after every app has redrawn, which took up to 10 seconds per theme switch.
+    # The last mode set is remembered: asking macOS (`defaults read`) blocks while a change is
+    # still being applied.
+    seen = HOME / ".local/state/theme/appearance"
+    want = "dark" if dark else "light"
+    try:
+        if seen.read_text().strip() == want:
+            return
+    except OSError:
+        pass
+    seen.parent.mkdir(parents=True, exist_ok=True)
+    seen.write_text(want + "\n")
+    subprocess.Popen(["/usr/bin/osascript", "-e", "tell application \"System Events\" to tell appearance "
+                      f"preferences to set dark mode to {'true' if dark else 'false'}"],
+                     stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+                     start_new_session=True)
 
 
 IMG = (".png", ".jpg", ".jpeg", ".webp", ".heic")
@@ -402,6 +421,14 @@ function run(argv) {
             sh("/usr/bin/osascript", "-e", "on run argv", "-e",
                'tell application "System Events" to tell every desktop to set picture to POSIX file (item 1 of argv)',
                "-e", "end run", out)
+
+
+def wallpaper_later(c):
+    """The wallpaper in the background: macOS's wallpaper service can take seconds to accept a new
+    picture (more when switches come quickly), and nothing else should wait for it."""
+    subprocess.Popen([sys.executable, "-I", os.path.realpath(__file__), "_wallpaper", c["name"]],
+                     stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+                     start_new_session=True)
 
 
 def chrome(c):
@@ -496,7 +523,7 @@ def apply(name):
         sys.exit(f"theme: no theme named '{name}'. Try: theme list")
     c = palette(name)
     write(STATE / "current", name + "\n")
-    steps = [alacritty, sketchybar, panels, borders, btop, neovim, zed, claude, macos, wallpaper, chrome, preview]
+    steps = [alacritty, sketchybar, panels, borders, btop, neovim, zed, claude, macos, wallpaper_later, chrome, preview]
     failed = []
     for step in steps:
         try:
@@ -592,6 +619,13 @@ def main():
             print(("* " if t == cur else "  ") + t)
     elif a[0] == "bg" and len(a) > 1 and a[1] in ("next", "prev"):
         wallpaper(palette(current()), 1 if a[1] == "next" else -1)
+    elif a[0] == "_wallpaper" and len(a) > 1:   # from wallpaper_later
+        import fcntl
+        STATE.mkdir(parents=True, exist_ok=True)
+        with open(STATE / ".wallpaper.lock", "w") as lock:
+            fcntl.flock(lock, fcntl.LOCK_EX)   # one at a time, so the newest theme's lands last
+            if current() == a[1]:              # skip it if another theme was chosen meanwhile
+                wallpaper(palette(a[1]))
     elif a[0] == "previews":
         for t in themes():
             if not (THEMES / t / "preview.png").exists():

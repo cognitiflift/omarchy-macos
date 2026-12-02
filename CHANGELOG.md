@@ -6,6 +6,16 @@ and the project uses [Semantic Versioning](https://semver.org/); see
 
 ## [Unreleased]
 
+### Fixed
+- **`theme set` takes 0.2 seconds instead of up to 10.** It no longer waits for JankyBorders to
+  repaint every window, for macOS to switch light/dark mode (now skipped when it already matches),
+  or for the wallpaper, which is set in the background (the newest theme's always lands last).
+- Neovim no longer pops up "Config Change Detected" in every open window when the theme changes;
+  it still switches live.
+
+### Added
+- `tools/screenshots/record.zsh`: a short video of the demo desktop switching themes.
+
 ## [0.2.1] - 2026-12-02
 
 ### Added

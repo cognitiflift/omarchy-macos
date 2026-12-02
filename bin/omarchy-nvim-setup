@@ -54,6 +54,13 @@ mkdir -p "$CONFIG/lua/plugins"
 ln -sfn "$THEME_LUA" "$CONFIG/lua/plugins/theme.lua"
 say "Omarchy's Neovim files, theme.lua → the current theme"
 
+# `theme set` swaps theme.lua and lazy.nvim reloads it live; don't pop up "Config Change Detected"
+# in every open Neovim each time.
+LAZY=$CONFIG/lua/config/lazy.lua
+if [[ -f $LAZY ]] && ! grep -q 'change_detection' $LAZY; then
+  perl -0pi -e 's/(require\("lazy"\)\.setup\(\{\n)/$1  change_detection = { notify = false }, -- omarchy-macos: themes switch live, quietly\n/' $LAZY
+fi
+
 # Download the plugins now, so the first `n` opens ready (as omarchy-nvim ships them cached)
 if command -v nvim >/dev/null; then
   nvim --headless "+Lazy! sync" +qa >/dev/null 2>&1 || true
