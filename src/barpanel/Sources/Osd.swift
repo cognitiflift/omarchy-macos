@@ -59,8 +59,7 @@ final class Levels: ObservableObject {
     let v = Audio.volume(input: false), m = Audio.muted
     let changed = abs(v - volume) > 0.004 || m != muted
     volume = v; muted = m
-    guard osd, changed else { return }
-    bar(["--trigger", "volume_change"])
+    if changed || !osd { pushVolume() }   // !osd: another output, maybe headphones
     // No OSD here: macOS shows its own volume HUD, which can't be turned off.
   }
 

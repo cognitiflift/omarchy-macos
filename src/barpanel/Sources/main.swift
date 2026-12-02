@@ -42,16 +42,7 @@ if args.first == "wifi-icon" {
   exit(0)
 }
 if args.first == "volume-icon" {
-  // Omarchy's speaker glyphs; headphones glyph for headphone/Bluetooth outputs.
-  let out = Audio.defaultDevice(input: false)
-  let dev = Audio.devices(input: false).first { $0.id == out }
-  let name = dev?.name.lowercased() ?? ""
-  let v = Audio.volume(input: false)
-  let cp: UInt32
-  if ["headphone", "airpods", "buds", "beats", "headset"].contains(where: name.contains) || dev?.transport == kAudioDeviceTransportTypeBluetooth { cp = 0xF02CB }
-  else if Audio.muted || v <= 0 { cp = 0xEEE8 }
-  else if v >= 0.67 { cp = 0xF028 } else if v >= 0.34 { cp = 0xF027 } else { cp = 0xF026 }
-  print(G(cp)); exit(0)
+  print(G(volumeGlyph())); exit(0)
 }
 if args.first == "demo" {
   // Sample data in the panels, for screenshots (see Demo in System.swift)
@@ -104,6 +95,21 @@ func pushWeather() {
   else if !FileManager.default.fileExists(atPath: f.path) { FileManager.default.createFile(atPath: f.path, contents: nil) }
   bar(["--set", "weather", "icon=\(G(w.glyph))"])
 }
+/// Omarchy's speaker glyphs; the headphones glyph for headphone and Bluetooth outputs.
+func volumeGlyph() -> UInt32 {
+  let out = Audio.defaultDevice(input: false)
+  let dev = Audio.devices(input: false).first { $0.id == out }
+  let name = dev?.name.lowercased() ?? ""
+  let v = Audio.volume(input: false)
+  if ["headphone", "airpods", "buds", "beats", "headset"].contains(where: name.contains) || dev?.transport == kAudioDeviceTransportTypeBluetooth { return 0xF02CB }
+  if Audio.muted || v <= 0 { return 0xEEE8 }
+  return v >= 0.67 ? 0xF028 : v >= 0.34 ? 0xF027 : 0xF026
+}
+/// The bar's volume icon, set from here (on every volume, mute or output change and after each bar
+/// reload) rather than by a script: launching `barpanel volume-icon` from the bar's config could
+/// take seconds during a theme switch, and a reload then left the icon blank.
+func pushVolume() { bar(["--set", "volume", "icon=\(G(volumeGlyph()))"]) }
+
 func pushBrightness() {
   let b = Display.brightness ?? 0.5
   _ = b; bar(["--set", "display", "icon=\(G(NSScreen.screens.count > 1 ? 0xF037A : 0xF0379))"])
@@ -347,6 +353,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     MediaModel.shared.start()
     AgentsModel.shared.start()
     Levels.shared.start()
+    pushVolume()
     Weather.shared.onUpdate = { pushWeather() }
     Weather.shared.start()
     timers.append(Timer.scheduledTimer(withTimeInterval: 60, repeats: true) { _ in pushIndicators(); pushBluetooth(); pushBrightness(); PanelController.shared.warmCenters() })
@@ -371,7 +378,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
       case "toggle": if p.count > 1 { PanelController.shared.toggle(p[1]) }
       case "close": PanelController.shared.close()
       case "demo-changed": Weather.shared.refresh()   // demo mode: Lisbon, never your own city
-      case "refresh": pushIndicators(); pushBluetooth(); pushBrightness(); PanelController.shared.warmCenters()
+      case "refresh": pushIndicators(); pushBluetooth(); pushBrightness(); pushVolume(); PanelController.shared.warmCenters()
       case "night": Display.setNightShift(!Display.nightShift); pushIndicators()
       case "volume":
         let d = Double(p.count > 1 ? p[1] : "5") ?? 5
@@ -384,7 +391,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         pushWeather()
         let open = PanelController.shared.current
         PanelController.shared.close(animated: false)
-        pushIndicators(); pushBluetooth(); pushBrightness()
+        pushIndicators(); pushBluetooth(); pushBrightness(); pushVolume()
         if let open { PanelController.shared.open(open) }
       case "media": if p.count > 1 { MediaModel.shared.action(p[1]) }
       case "agents": AgentsModel.shared.refresh()

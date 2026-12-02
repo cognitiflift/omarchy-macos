@@ -17,7 +17,9 @@ It needs **Screen Recording** for the terminal you run it from. Turn on Do Not D
 any media (the bar shows the track title), and **look at every image before committing**: the
 script hides what it knows about, not everything that could be on your screen.
 
-`record.zsh [out.mp4]` makes a ~20-second video of the same desktop switching through eight
-themes, for social posts (1920×1080 MP4; about a minute hands off).
+`record.zsh [out.mp4]` makes a ~30-second video of the same desktop for social posts: theme
+switches, the calendar, weather, audio, Wi-Fi, battery and theme panels, and the launcher
+(1920×1080 MP4; about a minute hands off). It leaves out the agents panel and OmaCast's app list,
+which show your own usage and apps.
 
 The whole set is about 10 MB, mostly the 26 theme shots; keep new images to similar sizes.

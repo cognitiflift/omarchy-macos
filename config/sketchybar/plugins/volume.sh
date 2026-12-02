@@ -1,8 +1,5 @@
 #!/bin/zsh
-# Omarchy's speaker glyphs (headphones when a headphone output is active); scroll = ±5%.
-BP="$HOME/.local/bin/barpanel"
-if [[ $SENDER == mouse.scrolled ]]; then
-  (( SCROLL_DELTA > 0 )) && "$BP" volume 5 || "$BP" volume -5
-  sleep 0.05
-fi
-sketchybar --set volume icon="$("$BP" volume-icon)"
+# Scroll on the volume icon: ±5%. BarPanel sets the icon itself (Omarchy's speaker glyphs,
+# headphones for headphone outputs) whenever the volume, mute or output changes.
+[[ $SENDER == mouse.scrolled ]] || exit 0
+(( SCROLL_DELTA > 0 )) && "$HOME/.local/bin/bp" volume 5 || "$HOME/.local/bin/bp" volume -5

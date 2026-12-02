@@ -10,11 +10,15 @@ and the project uses [Semantic Versioning](https://semver.org/); see
 - **`theme set` takes 0.2 seconds instead of up to 10.** It no longer waits for JankyBorders to
   repaint every window, for macOS to switch light/dark mode (now skipped when it already matches),
   or for the wallpaper, which is set in the background (the newest theme's always lands last).
+- The bar's volume icon no longer disappears when you switch themes. BarPanel now sets it directly
+  on every volume, mute or output change, instead of a script that could time out during the
+  bar's reload.
 - Neovim no longer pops up "Config Change Detected" in every open window when the theme changes;
   it still switches live.
 
 ### Added
-- `tools/screenshots/record.zsh`: a short video of the demo desktop switching themes.
+- `tools/screenshots/record.zsh`: a ~30-second video of the demo desktop (themes, the bar's
+  panels and the launcher) for social posts.
 
 ## [0.2.1] - 2026-12-02
 

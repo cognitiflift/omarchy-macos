@@ -78,7 +78,7 @@ sketchybar --add item wifi right \
 sketchybar --add item volume right \
            --set volume label.drawing=off script="$PLUGIN_DIR/volume.sh" \
                         click_script='[[ $BUTTON == right ]] && osascript -e "set volume output muted (not (output muted of (get volume settings)))" || '"$BP"' toggle audio' \
-           --subscribe volume volume_change mouse.scrolled
+           --subscribe volume mouse.scrolled
 
 # Now playing (Omarchy plugin io.github.sumdahl.media): one icon, hidden when nothing plays.
 # Left/right click = panel, middle click = play/pause, scroll = previous/next.
