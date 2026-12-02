@@ -41,6 +41,15 @@ if args.first == "wifi-icon" {
   } else { print(G(0xF092E)) }
   exit(0)
 }
+if args.first == "clock-text", args.count == 2, let i = Int(args[1]) {
+  // The bar clock in the Mac's language and hour cycle: ICU templates follow System Settings
+  // (Language & Region, "24-hour time"). "j" is the locale's preferred hour, 12h or 24h.
+  let templates = ["EEEE jmm", "jmm", "E d MMM  jmm", "E jmm", "d MMMM 'W'ww y", "EEEE d MMMM y"]
+  let f = DateFormatter()
+  f.locale = .autoupdatingCurrent
+  f.setLocalizedDateFormatFromTemplate(templates[max(0, min(templates.count - 1, i - 1))])
+  print(f.string(from: Date()).replacingOccurrences(of: "\u{202F}", with: " ")); exit(0)
+}
 if args.first == "volume-icon" {
   print(G(volumeGlyph())); exit(0)
 }

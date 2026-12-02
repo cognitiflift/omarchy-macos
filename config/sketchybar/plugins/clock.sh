@@ -1,5 +1,5 @@
 #!/bin/zsh
-# 12-hour clock. Right-click cycles through formats (like Omarchy's clock).
+# Language and 12/24-hour follow System Settings (barpanel clock-text, ICU). Right-click cycles through formats (like Omarchy's clock).
 FORMATS=(
   '%A %-I:%M %p'          # Sunday 8:24 PM
   '%-I:%M %p'             # 8:24 PM
@@ -14,4 +14,6 @@ if [[ $1 == cycle ]]; then
   i=$(( i % ${#FORMATS} + 1 ))
   mkdir -p "${STATE:h}"; print $i > "$STATE"
 fi
-sketchybar --set clock label="$(date "+${FORMATS[$i]}")"
+label=$("$HOME/.local/bin/barpanel" clock-text $i 2>/dev/null) \
+  || label=$(date "+${FORMATS[$i]}")
+sketchybar --set clock label="$label"
