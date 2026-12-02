@@ -340,6 +340,44 @@ final class PanelController {
   }
 }
 
+// MARK: - Workspace clicks
+
+/// SketchyBar drops the first click on its bar when another app is frontmost, so a workspace needed two clicks.
+/// space.sh touches a marker file when SketchyBar delivers a click; a bar click that never produced one gets
+/// replayed here, on the workspace under the pointer.
+enum SpaceClicks {
+  static let marker = "/tmp/omarchy-space-click"
+  static let script = NSHomeDirectory() + "/.config/sketchybar/plugins/space.sh"
+
+  static func install() {
+    NSEvent.addGlobalMonitorForEvents(matching: .leftMouseDown) { _ in
+      let at = Date(), p = NSEvent.mouseLocation
+      guard let s = NSScreen.screens.first(where: { NSMouseInRect(p, $0.frame, false) }),
+            p.y > s.frame.maxY - 32 else { return }
+      DispatchQueue.main.asyncAfter(deadline: .now() + 0.25) {
+        let seen = (try? FileManager.default.attributesOfItem(atPath: marker)[.modificationDate] as? Date) ?? .distantPast
+        if seen >= at.addingTimeInterval(-0.05) { return }           // SketchyBar handled it
+        let x = Double(p.x - s.frame.minX)
+        DispatchQueue.global().async { replay(atX: x) }
+      }
+    }
+  }
+
+  static func replay(atX x: Double) {
+    for i in 0...15 {
+      guard let d = run("/opt/homebrew/bin/sketchybar", ["--query", "space.\(i)"]).data(using: .utf8),
+            let j = try? JSONSerialization.jsonObject(with: d) as? [String: Any],
+            let rects = j["bounding_rects"] as? [String: [String: Any]] else { continue }
+      for r in rects.values {
+        guard let o = r["origin"] as? [Double], let sz = r["size"] as? [Double], o.count == 2, sz.count == 2,
+              o[0] > -1000, x >= o[0], x < o[0] + sz[0] else { continue }
+        _ = run(script, ["click", "\(i)"])
+        return
+      }
+    }
+  }
+}
+
 // MARK: - App
 
 final class AppDelegate: NSObject, NSApplicationDelegate {
@@ -350,6 +388,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     DistributedNotificationCenter.default().addObserver(self, selector: #selector(command(_:)), name: kCommand, object: nil,
                                                         suspensionBehavior: .deliverImmediately)
     pushIndicators(); pushBluetooth(); pushBrightness(); PanelController.shared.warmCenters()
+    SpaceClicks.install()
     MediaModel.shared.start()
     AgentsModel.shared.start()
     Levels.shared.start()
