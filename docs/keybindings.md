@@ -25,6 +25,10 @@ macOS shortcuts. All window and workspace keys live in `~/.config/rift/config.to
 | <kbd>⌥⇧Tab</kbd> | move this workspace to the other display |
 | 4-finger swipe ← → | previous / next workspace (empty ones are skipped) |
 
+The number keys follow your keyboard layout: Rift finds keys by the character they type, which on AZERTY isn't
+1…9, so `rift-keys` writes the right bindings (the installer runs it). Run `rift-keys` again after you change
+keyboard layout.
+
 Empty workspaces can't be switched to, as in Omarchy: <kbd>⌥E</kbd> does nothing until a media app is open.
 
 ## Windows

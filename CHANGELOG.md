@@ -11,6 +11,10 @@ and the project uses [Semantic Versioning](https://semver.org/); see
   (32 px instead of 28), the clock sits right-aligned against its left edge instead of hiding behind
   it, the weather and night-light icons sit on its right, and BarPanel's panels open flush below
   it. Displays without a notch are unchanged.
+- **Workspace number keys (⌥1…9, ⌥⇧1…9) work on AZERTY keyboards.** Rift finds a key by the
+  character it types without Shift, and on Belgian or French layouts the number row types
+  `&é"'(§èçà`, so "1" landed on the numpad. The new `rift-keys` command reads the active layout and
+  writes the bindings for it (the installer runs it; run it again after changing keyboard layout).
 - **`theme set` takes 0.2 seconds instead of up to 10.** It no longer waits for JankyBorders to
   repaint every window, for macOS to switch light/dark mode (now skipped when it already matches),
   or for the wallpaper, which is set in the background (the newest theme's always lands last).
