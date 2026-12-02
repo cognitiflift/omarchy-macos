@@ -77,10 +77,10 @@ sketchybar --add item weather center \
 
 # On a notched display the centre group would sit behind the notch: put the clock on its left
 # (right-aligned, hugging the notch), keep the hover icons on its right, and balance the two sides
-# with a gap the width of the notch plus an invisible filler, so the notch stays centred.
+# with a gap the width of the notch (+8 px each side: the notch is rounded) plus an invisible filler, so the notch stays centred.
 if (( NOTCH_W > 0 )); then
   CLOCK_W=230   # fits the longest clock format
-  sketchybar --add item notch.gap center --set notch.gap width=$NOTCH_W icon.drawing=off label.drawing=off \
+  sketchybar --add item notch.gap center --set notch.gap width=$(( NOTCH_W + 16 )) icon.drawing=off label.drawing=off \
              --add item notch.fill center --set notch.fill icon.drawing=off label.drawing=off width=$(( CLOCK_W - 2 * (SLOT - 6) )) \
              --set clock label.width=$CLOCK_W label.align=right \
              --reorder clock notch.gap weather ind.night notch.fill
