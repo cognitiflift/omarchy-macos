@@ -12,9 +12,9 @@ animate = false
 # Manage every Space automatically (Rift's default is opt-in per Space)
 default_disable = false
 
-# AeroSpace-like mouse behaviour: mouse follows focus, but focus does NOT follow mouse
+# The mouse neither follows focus nor drives it: switching workspace never moves the cursor
 focus_follows_mouse = false
-mouse_follows_focus = true
+mouse_follows_focus = false
 mouse_hides_on_focus = false
 
 auto_focus_blacklist = ["com.apple.Spotlight", "com.raycast.macos", "local.omacast"]
