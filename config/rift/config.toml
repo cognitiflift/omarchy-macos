@@ -249,6 +249,8 @@ comb1 = "Alt + Shift"
 "comb1 + L" = { move_node = "right" }
 
 # --- Workspaces ---
+# Number keys: `rift-keys` rewrites this block for your keyboard layout (QWERTY below).
+# >>> rift-keys (generated, do not edit)
 "Alt + 1" = { exec = ["/bin/sh", "-c", "$HOME/.local/bin/rift-ws 0"] }
 "Alt + 2" = { exec = ["/bin/sh", "-c", "$HOME/.local/bin/rift-ws 1"] }
 "Alt + 3" = { exec = ["/bin/sh", "-c", "$HOME/.local/bin/rift-ws 2"] }
@@ -258,15 +260,6 @@ comb1 = "Alt + Shift"
 "Alt + 7" = { exec = ["/bin/sh", "-c", "$HOME/.local/bin/rift-ws 6"] }
 "Alt + 8" = { exec = ["/bin/sh", "-c", "$HOME/.local/bin/rift-ws 7"] }
 "Alt + 9" = { exec = ["/bin/sh", "-c", "$HOME/.local/bin/rift-ws 8"] }
-"Alt + B" = { exec = ["/bin/sh", "-c", "$HOME/.local/bin/rift-ws 9"] }
-"Alt + E" = { exec = ["/bin/sh", "-c", "$HOME/.local/bin/rift-ws 10"] }
-"Alt + M" = { exec = ["/bin/sh", "-c", "$HOME/.local/bin/rift-ws 11"] }
-"Alt + N" = { exec = ["/bin/sh", "-c", "$HOME/.local/bin/rift-ws 12"] }
-"Alt + P" = { exec = ["/bin/sh", "-c", "$HOME/.local/bin/rift-ws 13"] }
-"Alt + T" = { exec = ["/bin/sh", "-c", "$HOME/.local/bin/rift-ws 14"] }
-"Alt + V" = { exec = ["/bin/sh", "-c", "$HOME/.local/bin/rift-ws 15"] }
-
-# --- Move window to workspace ---
 "comb1 + 1" = { move_window_to_workspace = 0 }
 "comb1 + 2" = { move_window_to_workspace = 1 }
 "comb1 + 3" = { move_window_to_workspace = 2 }
@@ -276,6 +269,16 @@ comb1 = "Alt + Shift"
 "comb1 + 7" = { move_window_to_workspace = 6 }
 "comb1 + 8" = { move_window_to_workspace = 7 }
 "comb1 + 9" = { move_window_to_workspace = 8 }
+# <<< rift-keys
+"Alt + B" = { exec = ["/bin/sh", "-c", "$HOME/.local/bin/rift-ws 9"] }
+"Alt + E" = { exec = ["/bin/sh", "-c", "$HOME/.local/bin/rift-ws 10"] }
+"Alt + M" = { exec = ["/bin/sh", "-c", "$HOME/.local/bin/rift-ws 11"] }
+"Alt + N" = { exec = ["/bin/sh", "-c", "$HOME/.local/bin/rift-ws 12"] }
+"Alt + P" = { exec = ["/bin/sh", "-c", "$HOME/.local/bin/rift-ws 13"] }
+"Alt + T" = { exec = ["/bin/sh", "-c", "$HOME/.local/bin/rift-ws 14"] }
+"Alt + V" = { exec = ["/bin/sh", "-c", "$HOME/.local/bin/rift-ws 15"] }
+
+# --- Move window to workspace ---
 "comb1 + B" = { move_window_to_workspace = 9 }
 "comb1 + E" = { move_window_to_workspace = 10 }
 "comb1 + M" = { move_window_to_workspace = 11 }

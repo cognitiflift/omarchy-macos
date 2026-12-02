@@ -1,0 +1,73 @@
+#!/usr/bin/python3 -I
+"""rift-keys: bind the workspace number keys on whatever keyboard layout is active.
+
+Rift finds a key by the character it types WITHOUT Shift. On QWERTY the number row types
+1…9, but on AZERTY layouts (Belgian, French…) it types &é"'(§èçà, and "1" then lands on the
+numpad. This asks macOS what each number-row key types and writes the ⌥1…9 (go to workspace)
+and ⌥⇧1…9 (move the window there) bindings between the markers in
+~/.config/rift/config.toml. Rift hot-reloads the file. Run `rift-keys` again after you change
+keyboard layout.
+"""
+import ctypes, ctypes.util, os, re
+
+CFG = os.path.expanduser("~/.config/rift/config.toml")
+BEGIN, END = "# >>> rift-keys (generated, do not edit)", "# <<< rift-keys"
+# macOS virtual keycodes of the number row, for workspaces 1…9
+KEYCODES = [18, 19, 20, 21, 23, 22, 26, 28, 25]
+
+
+def typed_chars():
+    """What each number-row key types with no modifiers, or None if the layout can't be read."""
+    try:
+        cf = ctypes.CDLL(ctypes.util.find_library("CoreFoundation"))
+        carbon = ctypes.CDLL(ctypes.util.find_library("Carbon"))
+        carbon.TISCopyCurrentASCIICapableKeyboardLayoutInputSource.restype = ctypes.c_void_p
+        carbon.TISGetInputSourceProperty.restype = ctypes.c_void_p
+        carbon.TISGetInputSourceProperty.argtypes = [ctypes.c_void_p, ctypes.c_void_p]
+        cf.CFDataGetBytePtr.restype = ctypes.c_void_p
+        cf.CFDataGetBytePtr.argtypes = [ctypes.c_void_p]
+        carbon.LMGetKbdType.restype = ctypes.c_ubyte
+        prop = ctypes.c_void_p.in_dll(carbon, "kTISPropertyUnicodeKeyLayoutData")
+        src = carbon.TISCopyCurrentASCIICapableKeyboardLayoutInputSource()
+        data = carbon.TISGetInputSourceProperty(src, prop)
+        layout = cf.CFDataGetBytePtr(data)
+        carbon.UCKeyTranslate.argtypes = [
+            ctypes.c_void_p, ctypes.c_ushort, ctypes.c_ushort, ctypes.c_uint, ctypes.c_uint,
+            ctypes.c_uint, ctypes.POINTER(ctypes.c_uint), ctypes.c_ulong,
+            ctypes.POINTER(ctypes.c_ulong), ctypes.POINTER(ctypes.c_ushort)]
+        out = []
+        for vk in KEYCODES:
+            dead, n, buf = ctypes.c_uint(0), ctypes.c_ulong(0), (ctypes.c_ushort * 4)()
+            st = carbon.UCKeyTranslate(layout, vk, 0, 0, carbon.LMGetKbdType(), 1,
+                                       ctypes.byref(dead), 4, ctypes.byref(n), buf)
+            if st != 0 or n.value != 1:
+                return None
+            out.append(chr(buf[0]).lower())
+        return out
+    except Exception:
+        return None
+
+
+chars = typed_chars()
+if not chars or len(set(chars)) != 9:
+    chars = list("123456789")
+
+
+lines = [BEGIN]
+for i, ch in enumerate(chars):
+    k = ch.replace("\\", "\\\\").replace('"', '\\"')
+    lines.append(f'"Alt + {k}" = {{ exec = ["/bin/sh", "-c", "$HOME/.local/bin/rift-ws {i}"] }}')
+for i, ch in enumerate(chars):
+    k = ch.replace("\\", "\\\\").replace('"', '\\"')
+    lines.append(f'"comb1 + {k}" = {{ move_window_to_workspace = {i} }}')
+lines.append(END)
+block = "\n".join(lines)
+
+text = open(CFG).read()
+pat = re.compile(re.escape(BEGIN) + r".*?" + re.escape(END), re.S)
+if not pat.search(text):
+    raise SystemExit(f"rift-keys: markers not found in {CFG}")
+new = pat.sub(lambda _: block, text)
+if new != text:
+    open(CFG, "w").write(new)
+print("number keys:", " ".join(chars))
