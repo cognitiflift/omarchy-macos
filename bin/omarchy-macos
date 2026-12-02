@@ -104,6 +104,7 @@ cmd_doctor() {
 
 cmd_restart() {
   step "Restarting"
+  "$OM_BIN/rift-gaps" >/dev/null 2>&1 && ok "Window gaps"
   rift service restart >/dev/null 2>&1 && ok "Rift"
   $BREW services restart sketchybar >/dev/null 2>&1 && ok "SketchyBar"
   local l
