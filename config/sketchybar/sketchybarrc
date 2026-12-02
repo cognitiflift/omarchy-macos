@@ -136,6 +136,13 @@ sketchybar --add item fullscreen left \
            --set fullscreen drawing=off updates=on script="$PLUGIN_DIR/fullscreen.sh" \
            --subscribe fullscreen rift_update front_app_switched space_change
 
+# Right-click the bar's background: cycle theme color → transparent → black (saved across reloads).
+# A bracket over the first and last items spans the whole bar, gaps included.
+sketchybar --add bracket barbg logo tray \
+           --set barbg background.drawing=off \
+                       click_script='[[ $BUTTON == right ]] && '"$PLUGIN_DIR"'/barstyle.sh cycle'
+"$PLUGIN_DIR/barstyle.sh"
+
 sketchybar --update
 sketchybar --trigger rift_update
 "$BP" refresh 2>/dev/null
