@@ -260,15 +260,15 @@ comb1 = "Alt + Shift"
 "Alt + 7" = { exec = ["/bin/sh", "-c", "$HOME/.local/bin/rift-ws 6"] }
 "Alt + 8" = { exec = ["/bin/sh", "-c", "$HOME/.local/bin/rift-ws 7"] }
 "Alt + 9" = { exec = ["/bin/sh", "-c", "$HOME/.local/bin/rift-ws 8"] }
-"comb1 + 1" = { move_window_to_workspace = 0 }
-"comb1 + 2" = { move_window_to_workspace = 1 }
-"comb1 + 3" = { move_window_to_workspace = 2 }
-"comb1 + 4" = { move_window_to_workspace = 3 }
-"comb1 + 5" = { move_window_to_workspace = 4 }
-"comb1 + 6" = { move_window_to_workspace = 5 }
-"comb1 + 7" = { move_window_to_workspace = 6 }
-"comb1 + 8" = { move_window_to_workspace = 7 }
-"comb1 + 9" = { move_window_to_workspace = 8 }
+"comb1 + 1" = { exec = ["/bin/sh", "-c", "$HOME/.local/bin/rift-send 0"] }
+"comb1 + 2" = { exec = ["/bin/sh", "-c", "$HOME/.local/bin/rift-send 1"] }
+"comb1 + 3" = { exec = ["/bin/sh", "-c", "$HOME/.local/bin/rift-send 2"] }
+"comb1 + 4" = { exec = ["/bin/sh", "-c", "$HOME/.local/bin/rift-send 3"] }
+"comb1 + 5" = { exec = ["/bin/sh", "-c", "$HOME/.local/bin/rift-send 4"] }
+"comb1 + 6" = { exec = ["/bin/sh", "-c", "$HOME/.local/bin/rift-send 5"] }
+"comb1 + 7" = { exec = ["/bin/sh", "-c", "$HOME/.local/bin/rift-send 6"] }
+"comb1 + 8" = { exec = ["/bin/sh", "-c", "$HOME/.local/bin/rift-send 7"] }
+"comb1 + 9" = { exec = ["/bin/sh", "-c", "$HOME/.local/bin/rift-send 8"] }
 # <<< rift-keys
 "Alt + B" = { exec = ["/bin/sh", "-c", "$HOME/.local/bin/rift-ws 9"] }
 "Alt + E" = { exec = ["/bin/sh", "-c", "$HOME/.local/bin/rift-ws 10"] }
@@ -279,13 +279,13 @@ comb1 = "Alt + Shift"
 "Alt + V" = { exec = ["/bin/sh", "-c", "$HOME/.local/bin/rift-ws 15"] }
 
 # --- Move window to workspace ---
-"comb1 + B" = { move_window_to_workspace = 9 }
-"comb1 + E" = { move_window_to_workspace = 10 }
-"comb1 + M" = { move_window_to_workspace = 11 }
-"comb1 + N" = { move_window_to_workspace = 12 }
-"comb1 + P" = { move_window_to_workspace = 13 }
-"comb1 + T" = { move_window_to_workspace = 14 }
-"comb1 + V" = { move_window_to_workspace = 15 }
+"comb1 + B" = { exec = ["/bin/sh", "-c", "$HOME/.local/bin/rift-send 9"] }
+"comb1 + E" = { exec = ["/bin/sh", "-c", "$HOME/.local/bin/rift-send 10"] }
+"comb1 + M" = { exec = ["/bin/sh", "-c", "$HOME/.local/bin/rift-send 11"] }
+"comb1 + N" = { exec = ["/bin/sh", "-c", "$HOME/.local/bin/rift-send 12"] }
+"comb1 + P" = { exec = ["/bin/sh", "-c", "$HOME/.local/bin/rift-send 13"] }
+"comb1 + T" = { exec = ["/bin/sh", "-c", "$HOME/.local/bin/rift-send 14"] }
+"comb1 + V" = { exec = ["/bin/sh", "-c", "$HOME/.local/bin/rift-send 15"] }
 
 # --- Utilities ---
 "comb1 + F" = { exec = ["/bin/sh", "-c", "$HOME/.local/bin/rift-fullscreen"] }

@@ -59,7 +59,7 @@ for i, ch in enumerate(chars):
     lines.append(f'"Alt + {k}" = {{ exec = ["/bin/sh", "-c", "$HOME/.local/bin/rift-ws {i}"] }}')
 for i, ch in enumerate(chars):
     k = ch.replace("\\", "\\\\").replace('"', '\\"')
-    lines.append(f'"comb1 + {k}" = {{ move_window_to_workspace = {i} }}')
+    lines.append(f'"comb1 + {k}" = {{ exec = ["/bin/sh", "-c", "$HOME/.local/bin/rift-send {i}"] }}')
 lines.append(END)
 block = "\n".join(lines)
 

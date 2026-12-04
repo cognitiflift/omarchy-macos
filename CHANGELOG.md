@@ -7,6 +7,8 @@ and the project uses [Semantic Versioning](https://semver.org/); see
 ## [Unreleased]
 
 ### Fixed
+- **Sending a window to another workspace (⌥⇧ + number or letter) follows it there.** Focus used to
+  stay on the current workspace; the new `rift-send` helper moves the window and switches with it.
 - **The bar lines up with the notch.** On a notched MacBook the bar is now as tall as the notch
   (32 px instead of 28), the clock moves to the far right of the bar instead of hiding behind it,
   the night-light and weather icons sit on either side of it, and BarPanel's panels open flush below

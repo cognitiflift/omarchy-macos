@@ -124,7 +124,7 @@ step_files() {
   for f in "$OM_REPO"/share/theme/*(.); do install_file "$f" "$HOME/.local/share/theme/${f:t}" 755; done
   mkdir -p "$HOME/.local/share/theme/templates"
   for f in "$OM_REPO"/share/theme/templates/*(.); do install_file "$f" "$HOME/.local/share/theme/templates/${f:t}" 644; done
-  ok "theme, omarchy-macos, rift-ws, rift-keys, rift-autoback, rift-fullscreen, agent-usage → ~/.local/bin"
+  ok "theme, omarchy-macos, rift-ws, rift-send, rift-keys, rift-autoback, rift-fullscreen, agent-usage → ~/.local/bin"
   if [[ ":$PATH:" != *":$OM_BIN:"* ]] || ! grep -qs '.local/bin' "$HOME/.zshrc"; then
     print -r -- 'export PATH="$HOME/.local/bin:$PATH"   # omarchy-macos' >> "$HOME/.zshrc"
     dim "added ~/.local/bin to PATH in ~/.zshrc"

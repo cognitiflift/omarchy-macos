@@ -11,6 +11,7 @@ How the pieces fit together, and where each one lives once installed.
   │ workspaces       │                                                Chrome, wallpaper
   │                  └── bp (tiny client) ───────▶ BarPanel IPC
   ├─ rift-ws         skip empty workspaces
+  ├─ rift-send       move window + follow it
   ├─ rift-autoback   leave a workspace when its last window closes
   └─ rift-fullscreen fullscreen + hide the bar
  JankyBorders: window borders (patched)          OmaCast: launcher on ⌘Space
@@ -29,6 +30,7 @@ How the pieces fit together, and where each one lives once installed.
   event and `rift-autoback`.
 - **Helpers in `~/.local/bin`:**
   - `rift-ws <index>` switches only if the workspace has windows (about 10 ms; plain shell).
+  - `rift-send <index>` moves the focused window to a workspace and switches there with it.
   - `rift-autoback` remembers workspace history in `~/.local/state/rift-autoback.json`. When the
     active workspace empties, it returns to the last workspace that still has windows.
   - `rift-fullscreen` toggles Rift fullscreen and hides or shows the bar.
