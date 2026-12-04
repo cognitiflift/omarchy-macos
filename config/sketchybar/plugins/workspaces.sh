@@ -1,12 +1,12 @@
 #!/bin/zsh
 # Omarchy workspaces: plain numbers in the bar's text color; the active one shows its
 # layout glyph instead (tiling 󱓻, scrolling 󰝥, floating 󰔶); empty ones at 50%.
-# Only workspaces with windows, plus the active one, are shown.
+# Workspaces 1-4 are always shown; the others only with windows (or when active).
 source "${CONFIG_DIR:-$HOME/.config/sketchybar}/colors.sh"
 json=$(rift-cli query workspaces 2>/dev/null) || exit 0
 args=()
 while IFS=$'\t' read -r idx name active count layout; do
-  if [[ $active == true || $count -gt 0 ]]; then
+  if [[ $active == true || $count -gt 0 || $idx -le 3 ]]; then
     if [[ $active == true ]]; then
       case $layout in
         scrolling) label=$'\U000f0765' ;;
